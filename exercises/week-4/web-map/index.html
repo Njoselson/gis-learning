@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: a real title -->
+  <title>My photo walk</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+    #map { position: absolute; inset: 0; }
+    .maplibregl-popup-content img { max-width: 240px; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script>
+    // Week 4, Day 25. Serve this folder, then open http://localhost:8000:
+    //   with the course environment from Day 23 active (on Windows, in the Miniforge Prompt): python -m http.server 8000
+    //   on a Mac without it: python3 -m http.server 8000
+    // Put photos.geojson next to this file: your Week 1 photo layer, exported from QGIS as GeoJSON in EPSG:4326.
+
+    // Basemap: OpenFreeMap, free, no account (openfreemap.org).
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [4.3525, 50.8467], // Grand-Place. TODO: your neighbourhood, as [longitude, latitude] (note the order)
+      zoom: 15
+    });
+    map.addControl(new maplibregl.NavigationControl());
+
+    map.on('load', () => {
+      map.addSource('photos', { type: 'geojson', data: 'photos.geojson' });
+      map.addLayer({
+        id: 'photos',
+        type: 'circle',
+        source: 'photos',
+        paint: {
+          'circle-radius': 6,
+          'circle-color': '#c8401e',
+          'circle-stroke-width': 1.5,
+          'circle-stroke-color': '#ffffff'
+        }
+      });
+
+      map.on('click', 'photos', (e) => {
+        const p = e.features[0].properties;
+        // Check your field names in QGIS: the Import geotagged photos tool adds fields like filename and timestamp.
+        // TODO: show the photo itself. Put resized copies of your photos (location stripped where needed) in an
+        // images/ folder here, then add an <img src="images/..."> built from p.filename.
+        new maplibregl.Popup()
+          .setLngLat(e.lngLat)
+          .setHTML(`<strong>${p.filename}</strong><br>${p.timestamp ?? ''}`)
+          .addTo(map);
+      });
+      map.on('mouseenter', 'photos', () => { map.getCanvas().style.cursor = 'pointer'; });
+      map.on('mouseleave', 'photos', () => { map.getCanvas().style.cursor = ''; });
+
+      // TODO: add your view cones as a second source and a 'fill' layer, added before the photos layer so the
+      //       points stay on top (look up addLayer's beforeId argument). Export the cones as GeoJSON in EPSG:4326.
+    });
+
+    // TODO: add a title box and a credits line (data sources, your name, the date) as HTML on top of the map.
+  </script>
+</body>
+</html>

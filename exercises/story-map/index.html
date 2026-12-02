@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo story map</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    /* Change the look here: colours, fonts and how much of the screen the map takes. */
+    :root {
+      --text: #1d1d1b;
+      --muted: #666666;
+      --page: #fbfaf7;
+      --accent: #c8401e;
+      --map-width: 55%;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--page); color: var(--text); }
+    body { font-family: Georgia, "Times New Roman", serif; }
+    #map { position: fixed; top: 0; right: 0; width: var(--map-width); height: 100vh; background: #e4e4e0; }
+    #story { width: calc(100% - var(--map-width)); padding: 0 2.5rem 50vh; }
+    header { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; }
+    header h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 0 0 1rem; }
+    .subtitle { font-size: 1.25rem; line-height: 1.4; margin: 0 0 1rem; }
+    .byline, .caption, .credit, .warning, footer, .map-problem { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .byline { color: var(--muted); font-size: 0.9rem; }
+    .chapter { margin: 0 0 70vh; opacity: 0.45; transition: opacity 0.4s; }
+    .chapter.active { opacity: 1; }
+    .chapter h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
+    .chapter p { font-size: 1.1rem; line-height: 1.6; margin: 0 0 1rem; }
+    .chapter figure { margin: 0 0 1rem; }
+    .chapter img { display: block; width: 100%; height: auto; }
+    .caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+    .chapter .credit { font-size: 0.75rem; color: var(--muted); }
+    .chapter .warning { font-size: 0.9rem; background: #fff3cd; color: #5c4400; padding: 0.6rem 0.8rem; }
+    .map-problem { display: flex; align-items: center; justify-content: center; padding: 2rem; text-align: center; color: var(--text); }
+    footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid #dddddd; padding-top: 1rem; }
+    /* Phones: the map sits on top, the story scrolls underneath it. */
+    @media (max-width: 800px) {
+      #map { width: 100%; height: 45vh; }
+      #story { width: 100%; padding: 45vh 1.25rem 40vh; }
+      header { min-height: auto; padding: 2rem 0 30vh; }
+      .chapter { margin-bottom: 50vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chapter { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map" role="img" aria-label="Map showing where each photo was taken"></div>
+  <main id="story">
+    <header>
+      <h1 id="title"></h1>
+      <p class="subtitle" id="subtitle"></p>
+      <p class="byline" id="byline"></p>
+    </header>
+    <div id="chapters"></div>
+    <footer id="how-made"></footer>
+  </main>
+
+  <script src="story.js"></script>
+  <script>
+    // You shouldn't need to change anything below this line: edit story.js instead.
+    (function () {
+      const byId = (id) => document.getElementById(id);
+
+      if (typeof STORY === 'undefined' || !STORY) {
+        byId('title').textContent =
+          'story.js has a mistake. Open the browser console (F12, or Cmd+Option+I on a Mac) to see which line.';
+        return;
+      }
+
+      byId('title').textContent = STORY.title || '';
+      byId('subtitle').textContent = STORY.subtitle || '';
+      byId('byline').textContent = STORY.byline || '';
+      byId('how-made').textContent = STORY.howMade || '';
+      if (STORY.title) document.title = STORY.title;
+
+      const chapters = Array.isArray(STORY.chapters) ? STORY.chapters : [];
+
+      // A number, or the fallback if the value is missing or not a number.
+      const num = (value, fallback) => (typeof value === 'number' && Number.isFinite(value) ? value : fallback);
+      // A valid centre is exactly two numbers: longitude (-180 to 180), then latitude (-90 to 90).
+      const validCenter = (c) => Array.isArray(c) && c.length === 2 &&
+        c.every((n) => typeof n === 'number' && Number.isFinite(n)) &&
+        Math.abs(c[0]) <= 180 && Math.abs(c[1]) <= 90;
+      const located = (ch) => Boolean(ch && ch.location && validCenter(ch.location.center));
+
+      // Build one <section> per chapter. Text is inserted as plain text, never as HTML.
+      chapters.forEach((ch, i) => {
+        if (!ch) return;
+        const section = document.createElement('section');
+        section.className = 'chapter';
+        section.dataset.index = String(i);
+
+        if (ch.title) {
+          const h2 = document.createElement('h2');
+          h2.textContent = ch.title;
+          section.appendChild(h2);
+        }
+        if (ch.image) {
+          const figure = document.createElement('figure');
+          const img = document.createElement('img');
+          img.src = ch.image;
+          img.alt = ch.alt || '';
+          img.loading = 'lazy';
+          figure.appendChild(img);
+          if (ch.caption) {
+            const caption = document.createElement('figcaption');
+            caption.className = 'caption';
+            caption.textContent = ch.caption;
+            figure.appendChild(caption);
+          }
+          section.appendChild(figure);
+        }
+        String(ch.text || '').split(/\n\s*\n/).forEach((paragraph) => {
+          if (!paragraph.trim()) return;
+          const p = document.createElement('p');
+          p.textContent = paragraph.trim();
+          section.appendChild(p);
+        });
+        if (ch.credit) {
+          const credit = document.createElement('p');
+          credit.className = 'credit';
+          credit.textContent = ch.credit;
+          section.appendChild(credit);
+        }
+        if (ch.location && !validCenter(ch.location.center)) {
+          const warning = document.createElement('p');
+          warning.className = 'warning';
+          warning.textContent = 'Check this chapter\'s location in story.js: write it as [longitude, latitude] with ' +
+            'dots for decimals, for example [4.3525, 50.8467]. The map won\'t move for this chapter until it\'s fixed.';
+          section.appendChild(warning);
+          console.warn('Chapter ' + (i + 1) + ' has a location the map can\'t use:', ch.location.center);
+        }
+        byId('chapters').appendChild(section);
+      });
+
+      let map = null;
+      let mapReady = false;
+      let current = -1;
+
+      function highlight() {
+        if (map && mapReady) map.setFilter('chapter-current', ['==', ['get', 'index'], current]);
+      }
+
+      function activate(i) {
+        if (i === current) return;
+        current = i;
+        document.querySelectorAll('.chapter').forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.index) === i);
+        });
+        const ch = chapters[i];
+        if (map && located(ch)) {
+          map.flyTo({
+            center: ch.location.center,
+            zoom: num(ch.location.zoom, 15),
+            bearing: num(ch.location.bearing, 0),
+            pitch: num(ch.location.pitch, 0),
+            duration: 2000
+          });
+        }
+        highlight();
+      }
+
+      // A chapter becomes current when it scrolls into a band in the middle of the visible story area.
+      // This works even if the map fails to load, so the story stays readable.
+      const phone = window.matchMedia('(max-width: 800px)').matches;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) activate(Number(entry.target.dataset.index));
+        });
+      }, { rootMargin: phone ? '-55% 0px -25% 0px' : '-45% 0px -45% 0px' });
+      document.querySelectorAll('.chapter').forEach((el) => observer.observe(el));
+
+      // One point per chapter that has a valid location, and a highlight for the current one.
+      const points = {
+        type: 'FeatureCollection',
+        features: chapters
+          .map((ch, i) => (located(ch)
+            ? { type: 'Feature', properties: { index: i }, geometry: { type: 'Point', coordinates: ch.location.center } }
+            : null))
+          .filter(Boolean)
+      };
+      const first = chapters.find(located);
+      const start = first ? first.location : { center: [4.3525, 50.8467], zoom: 12 };
+
+      try {
+        map = new maplibregl.Map({
+          container: 'map',
+          style: STORY.mapStyle || 'https://tiles.openfreemap.org/styles/positron',
+          center: start.center,
+          zoom: num(start.zoom, 15),
+          bearing: num(start.bearing, 0),
+          pitch: num(start.pitch, 0),
+          interactive: false // the story drives the map, so scrolling the page never gets caught by the map
+        });
+      } catch (err) {
+        map = null;
+        const box = byId('map');
+        box.classList.add('map-problem');
+        box.textContent = 'The map couldn\'t load. Check your internet connection and reload the page. ' +
+          'If that doesn\'t help, the browser console (F12, or Cmd+Option+I on a Mac) says why.';
+        console.error('Map failed to load:', err);
+        return;
+      }
+
+      map.on('error', (e) => console.warn('Map problem:', e && e.error ? e.error.message : e));
+      map.on('load', () => {
+        const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#c8401e';
+        map.addSource('chapters', { type: 'geojson', data: points });
+        map.addLayer({
+          id: 'chapter-points',
+          type: 'circle',
+          source: 'chapters',
+          paint: { 'circle-radius': 5, 'circle-color': '#ffffff', 'circle-stroke-color': accent, 'circle-stroke-width': 2 }
+        });
+        map.addLayer({
+          id: 'chapter-current',
+          type: 'circle',
+          source: 'chapters',
+          filter: ['==', ['get', 'index'], -1],
+          paint: { 'circle-radius': 9, 'circle-color': accent, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2 }
+        });
+        mapReady = true;
+        highlight();
+      });
+    })();
+  </script>
+</body>
+</html>

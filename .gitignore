@@ -1,0 +1,22 @@
+# Data is big and re-downloadable: keep it out of git
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Large outputs
+*.tif
+*.tiff
+*.zip
+*.duckdb
+*.duckdb.wal
+*.jpg_original
+
+# QGIS and Python leftovers
+*.qgz~
+*.qgs~
+__pycache__/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

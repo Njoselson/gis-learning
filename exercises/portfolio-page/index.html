@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Day 28. Edit the text between the tags, put four images in an images/ folder next to this file,
+       then drag the folder onto Netlify Drop (app.netlify.com/drop). No code to write: just replace the words. -->
+  <title>Your Name · Maps and photographs</title>
+  <style>
+    :root { --text: #1d1d1b; --muted: #666666; --page: #fbfaf7; --accent: #c8401e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font-family: Georgia, "Times New Roman", serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: 4rem 1.25rem; }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 0.5rem; }
+    .intro { font-size: 1.2rem; line-height: 1.5; max-width: 40rem; margin: 0 0 3rem; }
+    .pieces { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; }
+    .piece img { width: 100%; height: auto; display: block; margin-bottom: 0.75rem; }
+    .piece h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+    .piece p { line-height: 1.55; margin: 0 0 0.5rem; }
+    .tools, .links, footer { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.9rem; color: var(--muted); }
+    .links a { color: var(--accent); margin-right: 1rem; }
+    footer { margin-top: 4rem; border-top: 1px solid #dddddd; padding-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Your Name</h1>
+    <p class="intro">Photographer in Brussels, making maps about places and the people in them. Replace this with two
+      sentences about what you do and what you're looking for.</p>
+
+    <div class="pieces">
+      <article class="piece">
+        <img src="images/01.jpg" alt="Replace with a description of the image">
+        <h2>Piece 1: photo-walk map</h2>
+        <p>Two sentences: what it shows, and why it's interesting.</p>
+        <p class="tools">QGIS, ExifTool, OpenStreetMap</p>
+        <p class="links"><a href="#">View (PDF)</a><a href="#">How it was made</a></p>
+      </article>
+
+      <article class="piece">
+        <img src="images/02.jpg" alt="Replace with a description of the image">
+        <h2>Piece 2: data map</h2>
+        <p>Two sentences: the finding, and what it's based on.</p>
+        <p class="tools">QGIS, Statbel open data, OpenStreetMap, Datawrapper</p>
+        <p class="links"><a href="#">Interactive map</a><a href="#">Methods</a></p>
+      </article>
+
+      <article class="piece">
+        <img src="images/03.jpg" alt="Replace with a description of the image">
+        <h2>Piece 3: before and after</h2>
+        <p>Two sentences: what changed, and how you know.</p>
+        <p class="tools">QGIS, UrbIS orthophotos, Sentinel-2</p>
+        <p class="links"><a href="#">View</a><a href="#">Sources</a></p>
+      </article>
+
+      <article class="piece">
+        <img src="images/04.jpg" alt="Replace with a description of the image">
+        <h2>Piece 4: photo story map</h2>
+        <p>Two sentences: the story, and why it needed a map.</p>
+        <p class="tools">MapLibre, QGIS, photographs</p>
+        <p class="links"><a href="#">Read the story</a></p>
+      </article>
+    </div>
+
+    <footer>Contact: your email or website. Base maps © OpenStreetMap contributors.</footer>
+  </main>
+</body>
+</html>
