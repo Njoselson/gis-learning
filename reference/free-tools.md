@@ -43,6 +43,18 @@ limits when you sign up.
 | **OpenFreeMap** | Free base map tiles for web maps | No | 6 |
 | **Netlify Drop** | Publishing a folder as a website by dragging it onto a page | Yes, to keep the site | 6 |
 
+## AI helpers (free plans)
+
+Checked in December 2026; how to use them well is in [learning with free AI](learning-with-ai.md).
+
+| Tool | What it's for | Account | Week |
+| --- | --- | --- | --- |
+| **Claude**, **ChatGPT** or **Gemini** | Explaining concepts and errors; quizzing you | Yes, free | 1–6 |
+| **Google Colab** (Gemini in Learn Mode) | Python practice with a tutor that guides instead of writing the code | Yes, free (Google) | 5 |
+| **GitHub Copilot Free** in **VS Code** | Code suggestions, chat and agent mode: 2,000 completions a month and a limited chat and agent allowance | Yes, free (GitHub) | 5–6 |
+| **Google Antigravity** (Individual plan) | A coding agent app and command-line tool, with a weekly quota | Yes, free (Google) | 5–6 |
+| **OpenAI Codex** | A coding agent included in a free ChatGPT account, for quick tasks | Yes, free (ChatGPT) | 5–6 |
+
 ## Courses and references
 
 | Resource | What it is |
@@ -58,3 +70,5 @@ limits when you sign up.
 - **Lightroom Classic**: if you already have it, its Map module shows and edits photo locations. Not required.
 - **Adobe Illustrator**: used to finish maps in some newsrooms. QGIS layouts are enough; Inkscape is the free alternative.
 - **GeoGuessr**: fun geolocation practice, but paid. Practise on known-answer photos instead.
+- **Paid AI plans** (Cursor Pro, Claude Pro or Max, Copilot Pro, Google AI Pro): the free plans above cover
+  everything in this course.

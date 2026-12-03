@@ -6,8 +6,9 @@ written for a photographer in Brussels, and it has two goals:
 1. **Understand the technology**: what map data is, how it's measured, analysed and checked, and why maps can mislead.
 2. **Build a portfolio**: five finished pieces you can show people, each with a short note on how you made it.
 
-Everything is free. It works on **Mac and Windows** (nothing needs one or the other), and it assumes **no AI tools**:
-you learn from courses, documentation, your own notes and other people.
+Everything is free. It works on **Mac and Windows** (nothing needs one or the other), and **nothing needs paying for,
+AI included**: you learn from courses, documentation, your own notes, other people, and free AI assistants, which are
+your tutors from Day 1 and your coding partners in Weeks 5 and 6.
 
 ## Six weeks at a glance
 
@@ -64,14 +65,14 @@ and screen work when it's dark.
 The pages are Markdown files. If you're reading this on a website that shows the folded answers and diagrams, you're
 set. Otherwise open them in a Markdown viewer rather than a plain text editor: the answers are folded away under
 *Check your answer* and only open with a click in a viewer. VS Code's preview works on Mac and Windows (open the
-folder, then *Open Preview*, Cmd/Ctrl+Shift+V); switch off its AI features first ([SETUP.md](SETUP.md), section 6).
+folder, then *Open Preview*, Cmd/Ctrl+Shift+V), and you'll use it for free AI coding help later ([SETUP.md](SETUP.md), section 6).
 The diagrams on the concept pages need its free *Markdown Preview Mermaid Support* extension; without it they show as
 text, which still reads in order.
 
 ## Start here
 
-1. Read [learning without AI](reference/learning-without-ai.md) (10 minutes).
-2. Do **Day 0** in [SETUP.md](SETUP.md) (about 2 hours).
+1. Read [learning with free AI](reference/learning-with-ai.md) (10 minutes).
+2. Do **Day 0** in [SETUP.md](SETUP.md) (about 2½ hours).
 3. Open [Week 1](weeks/week-1.md).
 
 Keep [troubleshooting](reference/troubleshooting.md) and the [glossary](reference/glossary.md) open in a tab.
@@ -84,6 +85,7 @@ Self-study is weakest on feedback, so build some in:
 - **Rubrics** ([rubrics.md](reference/rubrics.md)) say what a working, solid and portfolio-ready piece looks like.
 - **A weekly review:** every Friday, 30 minutes with someone who looks at your latest piece against the rubric. The agenda is in rubrics.md.
 - **Flashcards** ([flashcards.csv](reference/flashcards.csv)) import into Anki for a few minutes of review a day.
+- **A free AI tutor** explains what went wrong, after you've tried yourself ([learning with free AI](reference/learning-with-ai.md)).
 
 ## What's in here
 
@@ -97,7 +99,7 @@ exercises/
   code/              starter files for spatial SQL, Python and a web map (Weeks 5 and 6)
   portfolio-page/    the page that shows all five pieces (Day 30)
 reference/
-  learning-without-ai.md   how to get unstuck on your own
+  learning-with-ai.md      how to get unstuck, and use free AI without skipping the learning
   troubleshooting.md       the common errors and their fixes
   glossary.md              terms in plain language, with French and Dutch for Belgian ones
   flashcards.csv           review cards for Anki

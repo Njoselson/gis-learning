@@ -73,4 +73,6 @@ your work, short enough that they'll read it.
 - <What this map can't tell you>
 
 **Tools:** QGIS <version>, <other tools>
+
+**AI use:** <which tool, what it did, and how you checked it; or "none">
 ```

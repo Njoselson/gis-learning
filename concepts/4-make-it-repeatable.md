@@ -35,6 +35,8 @@ flowchart LR
 1. **"I'll remember what I did."** You won't, not in detail. Write it down while you work: journal, recipe book, methods note.
 2. **Editing the original download** to fix something. Fix a copy, and write down the fix.
 3. **"Clicking can't be repeated."** It can: Processing History has the Python for every click.
+4. **"The AI wrote it, so it's fine."** Code you can't explain isn't repeatable: you can't check it, fix it or defend
+   it. Read it, run it against a known answer, and record it like any other step.
 
 ## Check yourself
 

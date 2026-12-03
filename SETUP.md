@@ -1,4 +1,4 @@
-# Day 0: setup (about 2 hours)
+# Day 0: setup (about 2½ hours)
 
 Do this before Week 1, so Day 1 starts with maps rather than installers. Everything here is free and works on
 Mac and Windows.
@@ -94,14 +94,21 @@ You can do these now or when you reach them.
 | Week 6 | **Netlify** account (free), for publishing pages | app.netlify.com/drop | Same |
 | Any time | **Anki** (free flashcards, optional) | apps.ankiweb.net | Same |
 
-## 6. Keep it AI-free (5 min)
+## 6. Free AI helpers (20 min)
 
-Some free tools now come with AI assistants switched on:
+The plan uses free AI plans only: you never need a credit card. What each tool is for, and the rules for using AI
+without skipping the learning, are in [learning with free AI](reference/learning-with-ai.md).
 
-- **VS Code** (if you use it): turn off Copilot and chat in Settings (search "copilot" and "chat").
-- **Google Colab** (if you use it): turn off the AI features in its settings.
-- **JupyterLab** has no assistant unless you install one.
-- The Python course in Week 5 has a section called "Using AI-Coding Assistance". Skip it.
+- **A free AI chat account** for explanations: Claude (claude.ai), ChatGPT or Gemini. The Python course in Week 5
+  recommends Claude's free plan.
+- **A GitHub account** (github.com, free): Copilot uses it, and it's how you reach this plan's repository online.
+- **VS Code** (code.visualstudio.com, free) with **GitHub Copilot Free**: in VS Code's Copilot panel, sign in with
+  your GitHub account; accounts without a paid plan get Copilot Free. You'll use its agent mode in Weeks 5 and 6, so
+  save the limited monthly allowance for then.
+- **Later, if you need them:** Google Antigravity's free Individual plan, or OpenAI Codex with a free ChatGPT account,
+  when Copilot's allowance runs out; Google Colab's Learn Mode for Python practice.
+
+If a tool asks for payment details, stop: nothing in this plan needs them.
 
 ## Day 0 checklist
 
@@ -110,5 +117,5 @@ Some free tools now come with AI assistants switched on:
 - [ ] The course's Configuration and Setup done (toolbars, QuickMapServices, QuickOSM)
 - [ ] `exiftool -ver` works, and a test photo shows coordinates with `exiftool -GPSPosition`
 - [ ] Datawrapper and Copernicus accounts made (or noted for later)
-- [ ] Read [learning without AI](reference/learning-without-ai.md)
+- [ ] Read [learning with free AI](reference/learning-with-ai.md); free AI chat and GitHub accounts made
 - [ ] `journal/day-00.md` written: what you already know about maps, and what you want to be able to make

@@ -1,7 +1,7 @@
 # Troubleshooting
 
 The problems learners hit most, what causes them, and how to fix them. On Mac and Windows unless marked. If yours
-isn't here, work through [learning without AI](learning-without-ai.md), and add the fix here once you find it.
+isn't here, work through the [getting unstuck](learning-with-ai.md#getting-unstuck) list, and add the fix here once you find it.
 
 ## Data in the wrong place, or not showing
 
@@ -76,3 +76,12 @@ isn't here, work through [learning without AI](learning-without-ai.md), and add 
 | DuckDB: "Catalog Error: function ST_Read does not exist" | The spatial extension isn't loaded | `INSTALL spatial; LOAD spatial;` |
 | DuckDB: `COPY … TO` stops with an error about `geometry_always_xy` | DuckDB 2.0 wants the coordinate order stated before it writes map files | `SET geometry_always_xy = true;`, then run the `COPY` again |
 | Overpass Turbo times out | Too big an area or too many results | Zoom in, or raise `[timeout:60]` to 120 |
+
+## AI helpers
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| An AI's menu path doesn't exist in your QGIS | It described another QGIS version, or guessed | Tell it "QGIS 3.44, menus in English", and check the answer in the QGIS manual |
+| AI code runs, but the numbers differ from your check | It changed the calculation, or made something up | Compare its code with yours line by line; keep only what you can explain |
+| Copilot says you've used your free allowance | Copilot Free's monthly limit | Wait for the reset, or switch to Antigravity's free plan or Codex with a free ChatGPT account. Never pay to continue |
+| A tool asks for a card to "start your free trial" | It's a paid plan with a trial | Close it: every tool in this plan has a free plan that needs no card |

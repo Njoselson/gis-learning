@@ -61,3 +61,7 @@
 "What does a Value Map widget do in a QGIS form?","Turns a field into a drop-down of fixed choices, so the same thing is always recorded the same way."
 "Why turn on snapping when tracing shapes that touch?","So neighbouring shapes share their edges exactly, with no gaps or overlaps."
 "Which two fields of the photo layer should you drop before publishing it, and why?","photo and directory: they hold folder paths from your computer, often with your name in them."
+"When you're stuck, in what order do you use AI?","Try it yourself first (20 minutes), then ask the AI to explain or hint, then check its answer against the docs or a known number."
+"What stays out of AI chats?","Unpublished photos, identifiable people who haven't agreed, sources' details, harmful exact locations, and photos still carrying GPS data."
+"How do you treat an AI's guess of where a photo was taken?","As a lead, like EXIF data: confirm it with three independent matching features."
+"Before accepting a coding agent's change, what do you do?","Read every changed line and be able to explain it, run it, and check the result against a known number."

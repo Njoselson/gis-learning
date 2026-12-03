@@ -138,6 +138,9 @@ Then change it: a different pair of features, a different distance.
 - Brussels clues: street signs in both French and Dutch mean you're in the Brussels region; STIB stop signs; Belgian
   number plates (red characters on white).
 - Write your answer, your confidence (confirmed, likely, possible) and the clues you used *before* checking.
+- **AI as a lead:** give a free AI chat one of your own test photos (location stripped) and ask where it was taken.
+  Check its answer the way you check your own, with three independent matching features. Note how sure it sounded,
+  and whether it was right.
 
 </details>
 

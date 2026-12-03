@@ -161,7 +161,9 @@ place: decide in your policy what you do about those.
 
 ### Build
 
-Work through [exercises/code/01-spatial-sql.sql](../exercises/code/01-spatial-sql.sql).
+1. Work through [exercises/code/01-spatial-sql.sql](../exercises/code/01-spatial-sql.sql).
+2. **Then ask an AI to explain it back:** once your counts match, paste your finished query into a free AI chat and
+   ask it to explain each line. Does its explanation match yours? Where they differ, the DuckDB docs settle it.
 
 <details>
 <summary>Check your answer</summary>
@@ -196,17 +198,19 @@ source has more, and which matched your ground truth better? Skip this first if 
 - [ ] **Spatial Thoughts, Python Foundation for Spatial Analysis** (free): <https://courses.spatialthoughts.com/python-foundation.html>
 - [ ] Its **Installation and Setting up the Environment** section. You installed Miniforge on Day 0, so skip *Install
       Conda* and start at *Create an Environment and Install Packages*. Where the course says Anaconda Powershell
-      Prompt, use the **Miniforge Prompt** app on Windows, or Terminal on a Mac. **Skip** the "Using AI-Coding
-      Assistance" section.
+      Prompt, use the **Miniforge Prompt** app on Windows, or Terminal on a Mac. Read its **Using AI-Coding
+      Assistance** section too: it recommends a free Claude account, and any free assistant from Day 0 works.
 - [ ] Today, in order: Using Jupyter Notebooks, Variables, Data Structures, String Operations, Loops and Conditionals,
       Functions, The Python Standard Library, Third-party Modules. Then jump ahead to **Review of Common Python
-      Errors**: without an assistant to ask, reading errors is the skill that gets you unstuck
+      Errors**: reading errors yourself is the skill that gets you unstuck, and it makes your questions to an AI far better
 - [ ] Change one thing in each example and predict the result before you run it
+- [ ] Stuck on an example? Open it in Google Colab, turn on **Learn Mode** in the Gemini chat, and ask there: it
+      explains step by step instead of writing the code for you
 
 <details>
 <summary>Check your answer</summary>
 
-Without looking anything up, write a function that takes a list of focal lengths and returns their horizontal fields
+Without looking anything up or asking an AI, write a function that takes a list of focal lengths and returns their horizontal fields
 of view (the Day 5 formula; `import math`, then `math.atan` and `math.degrees`). For 50 mm it should return about 39.6.
 
 </details>

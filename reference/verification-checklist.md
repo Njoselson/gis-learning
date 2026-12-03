@@ -15,6 +15,7 @@ A digital photo carries **EXIF** data written by the camera, and often **IPTC/XM
 | `DateTimeOriginal`, `OffsetTimeOriginal` | When it was taken, and the offset from UTC | Camera clocks are often wrong; many ignore daylight saving |
 | `Make`, `Model`, `SerialNumber` | The device | A serial number can link photos to one camera, and so to you |
 | IPTC caption, credit, copyright | Who made it and what it shows | Added by people, so only as good as they were |
+| Content Credentials (C2PA) | A signed record of how the image was made and edited, written by some newer cameras and apps | Still rare, and lost when platforms re-save images: a missing record proves nothing |
 
 **ExifTool commands** (on Windows, run these in Command Prompt):
 
@@ -36,7 +37,8 @@ carries the original's EXIF data. Missing metadata proves nothing, and metadata 
    names, number plates, road markings, transport signs, architecture, vegetation, terrain, the skyline, the light.
 3. **Narrow the area:** country from language and plates, city from landmarks, neighbourhood from shops and buildings.
 4. **Search for combinations:** Overpass Turbo or Bellingcat's OpenStreetMap Search ("a bakery within 50 m of a
-   pharmacy") turns a city into a shortlist.
+   pharmacy") turns a city into a shortlist. AI chats and "AI geolocation" tools can suggest places too: treat their
+   answers as leads, like EXIF data, however sure they sound.
 5. **Confirm with imagery:** Street View, Mapillary, aerial and 3D views. Match **at least three independent features**
    and check they line up the same way from where the camera stood.
 6. **Record it:** the photo and the match side by side, matching features marked, coordinates noted.
@@ -102,5 +104,7 @@ Use the same words every time:
   journalism has its own rules. If you're unsure, ask an editor before publishing.
 - **Strip metadata** before publishing photos that don't need to carry a location, and before sending files to anyone
   who doesn't need it.
+- **AI tools:** don't upload unpublished photos, identifiable people or sources' details to AI services. Never present
+  an AI-generated or AI-altered image as a photograph. If AI helped with a piece, say so in the methods note.
 - **Protect yourself:** photos taken at home carry your home's coordinates.
 - **Say what you don't know.** A careful "likely" is more useful than a wrong "confirmed".

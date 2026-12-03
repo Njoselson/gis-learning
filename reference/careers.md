@@ -30,7 +30,8 @@ traineeships for recent graduates. Its Joint Research Centre has a site in Geel,
 - **Journalismfund Europe**, based in Brussels, funds cross-border investigations and organises **Dataharvest**, the
   European Investigative Journalism Conference, held each spring in Mechelen.
 - **Bellingcat** (in the Netherlands) and **GIJN** publish free guides and run training.
-- What gets you hired: published work, careful methods and ethics, and speed. Your portfolio matters more than certificates.
+- What gets you hired: published work, careful methods and ethics, speed, and showing that you use AI tools while
+  checking what they produce. Your portfolio matters more than certificates.
 
 ### Private sector
 

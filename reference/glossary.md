@@ -6,6 +6,7 @@ one of the best ways to learn it.
 
 | Term | Meaning | Like… |
 | --- | --- | --- |
+| **AI coding agent** | An AI assistant that reads and changes the files in your project and can run commands, not just chat | An assistant retoucher: fast, but you check every edit |
 | **Attribute table** | The table behind a layer: one row per feature, one column per attribute | The metadata panel for every image in a catalogue |
 | **Azimuth / bearing** | A direction in degrees clockwise from north (90 = east) | Your camera's compass direction (`GPSImgDirection`) |
 | **Band** | One layer of values in a raster, for one range of light | A colour channel, but there can be many, including infrared |

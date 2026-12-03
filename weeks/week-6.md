@@ -33,6 +33,10 @@ If you fall behind, cut the Day 27 qgis2web comparison before cutting anything o
 1. Work through [exercises/code/02-geopandas-rates.py](../exercises/code/02-geopandas-rates.py).
 2. **From clicks to code:** in QGIS, open *Processing → History*, find your Day 10 "Count points in polygon", and read
    the Python. Run it in the QGIS Python Console (*Plugins → Python Console*).
+3. **Your first agent task:** open the repo folder in VS Code and, with Copilot in agent mode, ask for one addition to
+   your finished script: a bar chart of the 10 highest rates, saved as a PNG, without changing the calculation. Follow
+   the [agent rules](../reference/learning-with-ai.md#coding-with-a-free-agent-weeks-5-and-6): commit first, read
+   every changed line, run it, and check the top 10 hasn't moved.
 
 <details>
 <summary>Check your answer</summary>
@@ -69,7 +73,9 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 1. Export the photo points as `photos.geojson` (EPSG:4326) into `exercises/code/web-map/`, and work through the TODOs
    in [index.html](../exercises/code/web-map/index.html). In the export dialog, untick the `photo` and `directory`
    fields: they hold folder paths from your computer, often with your name in them. Everything else in the file
-   (exact points, times) will be public, so check it against your ethics policy (Day 22).
+   (exact points, times) will be public, so check it against your ethics policy (Day 22). Do the title and credits
+   TODOs yourself; the view-cone TODO is a good job for the agent: ask for it, read the change, reload, and check
+   every cone against QGIS.
 2. Browsers block pages that load local files, so serve the folder: in the terminal, `cd exercises/code/web-map`, then
    `python -m http.server 8000` with your course environment active (on Windows, in the Miniforge Prompt; on a Mac
    without the environment, `python3 -m http.server 8000`), and open <http://localhost:8000>.
@@ -139,6 +145,8 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 - [ ] Photos resized, with location data stripped where your ethics policy says so
 - [ ] A short "How this was made" note at the end of the page: sources, tools, your name
 - [ ] Checked on a phone as well as a computer
+- [ ] Optional: one design change to `index.html` made with the agent (a progress bar, say), reviewed line by line,
+      checked on a phone, and mentioned in the "How this was made" note
 - [ ] Published with Netlify Drop; link saved in `portfolio/05-story-map/`
 - [ ] [Rubric](../reference/rubrics.md#piece-5-photo-story-map) scored, and the weakest criterion fixed
 
@@ -164,6 +172,7 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 5. Which two fields of the photo layer should you drop before publishing it, and why?
 6. What should you check before uploading photos to a public web page?
 7. In `story.js`, which number comes first in a location, and what do you use for decimals?
+8. Before you accept a change a coding agent made, what do you do?
 
 <details>
 <summary>Show answers</summary>
@@ -175,5 +184,7 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 5. `photo` and `directory`: they hold folder paths from your computer, often with your name in them.
 6. Location data (strip it where it could harm someone, including you), people's consent, image size, and credits.
 7. Longitude first, then latitude, with dots for decimals: `[4.3525, 50.8467]`.
+8. Read every changed line and make sure you can explain it, run it, and check the result against a number you
+   already know. Then say in your methods note what the agent did.
 
 </details>
