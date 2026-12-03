@@ -1,17 +1,17 @@
 # Learning with free AI
 
 This plan uses free AI assistants, but never pays for one: nothing here needs a credit card. Used well, an assistant
-is a patient tutor that's awake at midnight. Used badly, it does the thinking for you and you learn nothing. This page
+explains things whenever you're stuck. Used badly, it does the thinking for you and you learn nothing. This page
 is about the difference, and about the other three things self-study needs: a way to get unstuck, a way to remember,
 and a way to check yourself.
 
 ## The order: you, then the AI, then the check
 
-1. **You first.** Try the step yourself, with the course and your recipe book, for 20 minutes. Struggling a little is
-   how a skill gets into your hands.
+1. **You first.** Try the step yourself, with the course and your recipe book, for 20 minutes. What you work out
+   yourself, you remember.
 2. **Then the AI, as a tutor.** Ask it to explain: why your step failed, what an error means, what a tool's option
    does. Ask for a hint before you ask for the answer.
-3. **Then the check.** Treat what it says as a lead, the way you treat EXIF data: check it against the QGIS manual,
+3. **Then the check.** Treat what it says as a lead, not a fact: check it against the QGIS manual,
    the plan's *Check your answer* numbers, or what happens when you try it.
 
 In Weeks 5 and 6 the order stays the same, but the AI gets a bigger job: once you've written an exercise yourself, a
@@ -32,7 +32,7 @@ trials that ask for one turn into subscriptions.
 
 ## Getting unstuck
 
-Work down this list in order. Most problems are solved by step 4.
+Work down this list in order.
 
 1. **Read the whole error message.** In QGIS, open *View → Panels → Log Messages*: the real error is often there,
    not in the pop-up. In Python, read a traceback **from the bottom up**: the last line says what went wrong,
@@ -115,6 +115,6 @@ In Weeks 5 and 6 you'll use these to move from clicking to code: do it by hand o
 - Every worked example has a "Check your answer" section with the numbers you should get. Open it only after you've finished.
 - Each week ends with a self-quiz (answers hidden under "Show answers"). Answer it in your journal first, without help.
 - **Reproduce results two ways.** In Weeks 5 and 6 you'll redo your Day 10 analysis in SQL and in Python.
-  If the numbers match QGIS, you understand it. If they don't, finding out why teaches you more than anything else.
+  If the numbers match QGIS, you understand it. If they don't, find out why.
 - **Show your work to someone.** Explaining a map to a friend shows you where it's unclear.
 - Use [map-checklist.md](map-checklist.md) on every map before you call it done.

@@ -1,4 +1,4 @@
-# GIS in 6 Weeks: a photographer's route into maps
+# GIS in six weeks
 
 A six-week plan for learning GIS (geographic information systems) from scratch, four hours a day on weekdays. It's
 written for a photographer in Brussels, and it has two goals:
@@ -7,19 +7,19 @@ written for a photographer in Brussels, and it has two goals:
 2. **Build a portfolio**: five finished pieces you can show people, each with a short note on how you made it.
 
 Everything is free. It works on **Mac and Windows** (nothing needs one or the other), and **nothing needs paying for,
-AI included**: you learn from courses, documentation, your own notes, other people, and free AI assistants, which are
-your tutors from Day 1 and your coding partners in Weeks 5 and 6.
+AI included**: you learn from courses, documentation, your own notes, other people, and free AI assistants, for
+explanations from Day 1 and help with code in Weeks 5 and 6.
 
 ## Six weeks at a glance
 
-| Week | What you'll learn | Big idea | Portfolio piece |
+| Week | What you'll learn | Concept | Portfolio piece |
 | --- | --- | --- | --- |
 | [1](weeks/week-1.md) | QGIS, coordinate systems, styling, layouts, your photos as data | [Every flat map distorts something](concepts/1-every-map-distorts.md) | The parts of piece 1 |
-| [2](weeks/week-2.md) | View cones, joining tables, points, counts and rates | Big idea 1, then [counts mislead; rates compare](concepts/2-counts-vs-rates.md) | 1: a photo-walk map with a view cone for each shot |
-| [3](weeks/week-3.md) | Classes and colour, who lives near what, satellite images, old maps | Big idea 2, then [where and when need evidence](concepts/3-where-and-when.md) | 2: a data map of Brussels with a methods note |
-| [4](weeks/week-4.md) | Then and now, where and when a photo was taken, making your own data | Big idea 3 | 3: a before/after of a Brussels place |
-| [5](weeks/week-5.md) | Field work, location ethics, first SQL and Python | Big idea 3, then [make it repeatable](concepts/4-make-it-repeatable.md) | 4: a verification case file |
-| [6](weeks/week-6.md) | Analysis in Python, web maps, publishing | Big idea 4 | 5: a photo story map, plus a portfolio page |
+| [2](weeks/week-2.md) | View cones, joining tables, points, counts and rates | Concept 1, then [counts mislead; rates compare](concepts/2-counts-vs-rates.md) | 1: a photo-walk map with a view cone for each shot |
+| [3](weeks/week-3.md) | Classes and colour, who lives near what, satellite images, old maps | Concept 2, then [where and when need evidence](concepts/3-where-and-when.md) | 2: a data map of Brussels with a methods note |
+| [4](weeks/week-4.md) | Then and now, where and when a photo was taken, making your own data | Concept 3 | 3: a before/after of a Brussels place |
+| [5](weeks/week-5.md) | Field work, location ethics, first SQL and Python | Concept 3, then [make it repeatable](concepts/4-make-it-repeatable.md) | 4: a verification case file |
+| [6](weeks/week-6.md) | Analysis in Python, web maps, publishing | Concept 4 | 5: a photo story map, plus a portfolio page |
 
 Thirty days, Monday to Friday, about 120 hours. Each week has lesson days and one or two build days for the
 portfolio, and ends with a weekly review on Friday. Weekends are free, and they're your catch-up time if you need it.
@@ -27,11 +27,11 @@ Day 0, before you start, is for installing things.
 
 ## How each day works
 
-Every lesson day has the same parts, in the same order, so you always know where you are:
+Lesson days follow the same order, so you always know where you are:
 
 | Part | What it is |
 | --- | --- |
-| **Big idea** | The one thing to understand today, in a sentence |
+| **Opening line** | The one thing to understand today, in bold |
 | **Why it matters** | Where this shows up in photography, journalism or public work |
 | **Learn** (80 min) | A course section or reading. Do the exercises, don't just read |
 | **Worked example** | The skill on the course's own data, which stays put (unlike OpenStreetMap), so you can check your answer exactly |
@@ -92,7 +92,7 @@ Self-study is weakest on feedback, so build some in:
 ```text
 README.md            this page
 SETUP.md             Day 0: installs and accounts, Mac and Windows
-concepts/            the four big ideas, each with a diagram and a photography comparison
+concepts/            four concept pages, each with a diagram
 weeks/               the day-by-day plan with checkboxes, one file per week
 exercises/
   story-map/         the photo story map template (Week 6 portfolio piece)

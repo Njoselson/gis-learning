@@ -1,6 +1,6 @@
 # Week 5: field work, ethics and first code
 
-**Big ideas:** finish [where and when need evidence](../concepts/3-where-and-when.md) with field work and ethics,
+**Concepts:** finish [where and when need evidence](../concepts/3-where-and-when.md) with field work and ethics,
 then start [make it repeatable](../concepts/4-make-it-repeatable.md). Read it on Day 24.
 
 **By Friday you can:** collect points and photos on your phone, decide when a location shouldn't be published, put
@@ -16,9 +16,8 @@ recipe book is your main reference now. The coding starter files have the setup 
 
 ## Day 21: field work with QField
 
-> [!IMPORTANT]
-> **Big idea:** a phone is a field data collector: GPS, camera and your Day 20 form in one. What you record on the
-> street comes back to QGIS as data, photos included.
+**A phone is a field data collector:** GPS, camera and your Day 20 form in one. What you record on the street comes
+back to QGIS as data, photos included.
 
 **Why it matters:** reporters and public bodies survey places this way: damaged pavements, empty shops, trees, murals.
 
@@ -70,11 +69,10 @@ QFieldSync plugin); the other is copying the packaged folder over by cable (see 
 
 ## Day 22: metadata and location ethics
 
-> [!IMPORTANT]
-> **Big idea:** knowing where something is gives you power over it. Collect locations carefully, strip them when
-> they're not needed, and don't publish an exact point that could harm someone.
+**An exact location can put people at risk.** Collect locations carefully, strip them when they're not needed, and
+don't publish an exact point that could harm someone.
 
-**Why it matters:** photographers handle other people's locations all the time, often without noticing.
+**Why it matters:** every geotagged photo of a person records where that person was.
 
 ### Learn (80 min)
 
@@ -147,15 +145,14 @@ place: decide in your policy what you do about those.
 
 ## Day 24: spatial SQL
 
-> [!IMPORTANT]
-> **Big idea:** SQL describes *what* you want ("count the points in each sector"), and the database works out how.
-> A query is a written, repeatable record of your analysis.
+**SQL describes *what* you want ("count the points in each sector"), and the database works out how.** A query is a
+written, repeatable record of your analysis.
 
 **Brief:** redo Day 10's count per sector in DuckDB, and match QGIS exactly.
 
 ### Learn (80 min)
 
-- [ ] Read [big idea 4](../concepts/4-make-it-repeatable.md)
+- [ ] Read [concept 4](../concepts/4-make-it-repeatable.md)
 - [ ] New to SQL? **SQLBolt** (sqlbolt.com), lessons 1 to 6: SELECT, WHERE, ORDER BY, JOIN, GROUP BY
 - [ ] DuckDB's spatial extension docs (duckdb.org/docs, *Extensions → Spatial*): `ST_Read`, `ST_Contains`, `COPY`
 
@@ -187,9 +184,8 @@ source has more, and which matched your ground truth better? Skip this first if 
 
 ## Day 25: Python foundations
 
-> [!IMPORTANT]
-> **Big idea:** a script is a recipe the computer follows exactly, every time. You only need a small part of Python
-> to start: variables, lists, loops, functions and reading files.
+**A script runs the same steps the same way every time.** You only need a small part of Python to start: variables,
+lists, loops, functions and reading files.
 
 **Brief:** work through the core of the Python course, typing every example.
 

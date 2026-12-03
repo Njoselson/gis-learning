@@ -55,7 +55,7 @@ wrong. **3 Portfolio-ready** means you'd send it with a job application.
 | Criterion | 1 Working | 2 Solid | 3 Portfolio-ready |
 | --- | --- | --- | --- |
 | **Story** | A sequence of photos | A clear beginning, middle and end | The map adds something the photos can't do alone |
-| **Map moves** | Same zoom everywhere | Zoom and angle chosen per chapter | Moves feel paced, like an edit |
+| **Map moves** | Same zoom everywhere | Zoom and angle chosen per chapter | Each move suits its chapter: close for detail, wide for context |
 | **Craft** | Works on a computer | Works on a phone; captions, credits and alt text complete | Fast to load (resized photos), "how this was made" note, no stray placeholders |
 
 ## Weekly review (30 minutes)

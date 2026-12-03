@@ -1,6 +1,6 @@
 # Week 3: fair maps, then images
 
-**Big ideas:** finish [counts mislead; rates compare](../concepts/2-counts-vs-rates.md), then start
+**Concepts:** finish [counts mislead; rates compare](../concepts/2-counts-vs-rates.md), then start
 [where and when need evidence](../concepts/3-where-and-when.md). Read its part 1 on Day 14.
 
 **By Friday you can:** choose classes and colours that don't mislead, work out how many people live near something,
@@ -15,9 +15,8 @@ folded-away hints: try for 20 minutes before opening them.
 
 ## Day 11: classes and colour
 
-> [!IMPORTANT]
-> **Big idea:** class breaks and colours are editorial choices. Look at the histogram, try more than one method, and
-> pick the one that's fairest to the data.
+**Class breaks and colours are editorial choices.** Look at the histogram, try more than one method, and pick the one
+that's fairest to the data.
 
 **Why it matters:** the same numbers can look like a crisis or like nothing, depending on two dropdown menus.
 
@@ -71,16 +70,15 @@ Then **make the mistake on purpose**: switch to a rainbow ramp, then to Equal In
 ### Before you stop (20 min)
 
 - **Recipe book:** classification modes; the Histogram tab; Mapshaper simplify; Datawrapper custom basemap.
-- **Explain it back:** using levels and histogram equalization, explain quantile vs equal interval.
+- **Explain it back:** what do quantile and equal interval each do with skewed data?
 - **Recall questions:** When does a quantile map mislead? Why sequential colours for a rate? Why put the count in the tooltip?
 
 ---
 
 ## Day 12: distance and population
 
-> [!IMPORTANT]
-> **Big idea:** "how many people live near X?" combines everything so far: a buffer in metres (Week 1), a population
-> layer, and a sum.
+**"How many people live near X?" combines everything so far:** a buffer in metres (Week 1), a population layer,
+and a sum.
 
 **Why it matters:** questions about access (to transport, green space, services) are central to public-sector work
 and a lot of journalism.
@@ -157,18 +155,17 @@ then Zonal Statistics (Sum) on the population grid. To match the answer exactly,
 
 ---
 
-## Day 14: a satellite image is a photo with more channels
+## Day 14: satellite images
 
-> [!IMPORTANT]
-> **Big idea:** satellite images are photos with extra bands, including infrared your camera can't see. Plants glow
-> in near-infrared, so you can measure greenery from space.
+**Satellite images have more bands than a photo, including near-infrared.** Healthy plants reflect near-infrared
+strongly, so you can measure greenery from space.
 
 **Why it matters:** greenery, heat, flooding and construction can all be measured from imagery, for any place and,
 often, for any year.
 
 ### Learn (80 min)
 
-- [ ] Read [big idea 3](../concepts/3-where-and-when.md), part 1
+- [ ] Read [concept 3](../concepts/3-where-and-when.md), part 1
 - [ ] Gentle Introduction: **Raster data**; Training Manual: **Rasters**
 - [ ] Copernicus Browser (browser.dataspace.copernicus.eu): find the date filter, the cloud-cover filter, and the
       *True color*, *False color* and *NDVI* visualisations
@@ -217,16 +214,15 @@ sectors have the least green?
 ### Before you stop (20 min)
 
 - **Recipe book:** Copernicus Browser download; Raster Calculator; Zonal Statistics (Mean).
-- **Explain it back:** using Aerochrome, explain why plants are red in false colour.
+- **Explain it back:** what does NDVI measure, and why does it need the near-infrared band?
 - **Recall questions:** What do spatial, temporal and spectral resolution mean? What's the NDVI formula? Why compare the same season?
 
 ---
 
 ## Day 15: georeferencing an old map
 
-> [!IMPORTANT]
-> **Big idea:** a scanned map becomes data when you pin it to the real world: pick spots you can find on both maps,
-> and let QGIS stretch the scan to fit. The errors tell you how well it fits.
+**A scanned map becomes data when you pin it to the real world:** pick spots you can find on both maps, and let QGIS
+stretch the scan to fit. The errors tell you how well it fits.
 
 **Why it matters:** old maps and plans show what a place used to be. Lined up with today's streets, they show change
 that nobody photographed.
@@ -286,7 +282,7 @@ in [rubrics.md](../reference/rubrics.md#weekly-review-30-minutes). Do the self-q
 
 ## Week 3 self-quiz
 
-1. Quantile, equal interval, natural breaks: which is like histogram equalization, and what's its risk?
+1. Quantile, equal interval, natural breaks: which puts the same number of areas in each class, and what's its risk?
 2. When is a diverging palette right?
 3. Why dissolve buffers before summing population?
 4. Name three things that belong in a methods note.

@@ -1,6 +1,6 @@
 # Week 4: then and now, where and when
 
-**Big idea:** [where and when need evidence](../concepts/3-where-and-when.md). Read its part 2 on Day 18.
+**Concept:** [where and when need evidence](../concepts/3-where-and-when.md). Read its part 2 on Day 18.
 
 **By Friday you can:** make a fair before/after of a Brussels place, work out where and when a photo was taken, and
 make your own data by tracing it, with a form that keeps it consistent.
@@ -13,12 +13,10 @@ make your own data by tracing it, with a form that keeps it consistent.
 
 ## Day 16: Brussels then and now
 
-> [!IMPORTANT]
-> **Big idea:** a before/after is only fair if both images show the same area at the same scale, and each one's date
-> and source is stated.
+**A before/after is only fair if both images show the same area at the same scale, and each one's date and source is stated.**
 
-**Why it matters:** before/afters are some of the most-read pieces in visual journalism. Brussels has aerial photos
-going back to 1930.
+**Why it matters:** before/afters are a staple of visual journalism, and Brussels has aerial photos going back to
+1930.
 
 ### Learn (80 min)
 
@@ -89,16 +87,14 @@ and how you know, and one of your own photos of the place today.
 
 ## Day 18: where was this taken?
 
-> [!IMPORTANT]
-> **Big idea:** geolocation is a method, not a hunch: provenance, clues, candidates, then a match on at least three
-> independent features.
+**Geolocation is a method, not a hunch:** provenance, clues, candidates, then a match on at least three independent
+features.
 
-**Why it matters:** newsrooms and investigators verify photos and videos this way every day, and photographers are
-good at it because they read images closely.
+**Why it matters:** newsrooms and investigators verify photos and videos this way every day.
 
 ### Learn (80 min)
 
-- [ ] Read [big idea 3](../concepts/3-where-and-when.md), part 2
+- [ ] Read [concept 3](../concepts/3-where-and-when.md), part 2
 - [ ] [verification-checklist.md](../reference/verification-checklist.md), the geolocation section
 - [ ] Bellingcat's guides (bellingcat.com/resources) and GIJN's (gijn.org) on geolocation
 - [ ] Tools: reverse image search (Google Lens, TinEye) for a photo's earliest copy; **Overpass Turbo**
@@ -159,9 +155,8 @@ Then change it: a different pair of features, a different distance.
 
 ## Day 19: when was this taken?
 
-> [!IMPORTANT]
-> **Big idea:** chronolocation is golden-hour planning in reverse: from the light in a photo, work out the time.
-> Back it up with a second, independent method.
+**Chronolocation works out when a photo was taken from what's in it.** Shadows give a time window; check it with a
+second, independent method.
 
 **Why it matters:** "this photo is from today" is one of the most common false claims online.
 
@@ -222,19 +217,18 @@ about a week later in spring, and about a week earlier in late summer and autumn
 ### Before you stop (20 min)
 
 - **Recipe book:** street bearing with `azimuth()`; SunCalc workflow; weather lookup.
-- **Explain it back:** how is chronolocation like planning a golden-hour shoot?
+- **Explain it back:** how do a shadow's direction and length narrow down the time?
 - **Recall questions:** How fast do shadows turn around midday? What's Belgium's UTC offset in summer? Name two independent ways to check a time.
 
 ---
 
 ## Day 20: making your own data
 
-> [!IMPORTANT]
-> **Big idea:** when the data you need doesn't exist, you make it: trace it from a map or an image, or record it on
-> the spot. A form with fixed choices keeps it consistent, so you can count it later.
+**When the data you need doesn't exist, you make it:** trace it from a map or an image, or record it on the spot. A
+form with fixed choices keeps it consistent, so you can count it later.
 
-**Why it matters:** newsrooms and public bodies make their own data all the time: lost green spaces, empty shopfronts,
-damaged buildings. A dataset you made yourself, with a clear method, is often the story.
+**Why it matters:** when nobody has counted something (lost green spaces, empty shopfronts, damaged buildings),
+newsrooms and public bodies count it themselves. A dataset you made, with a clear method, is often the story.
 
 ### Learn (80 min)
 

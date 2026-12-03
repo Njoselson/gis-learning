@@ -1,17 +1,15 @@
-# Big idea 2: counts mislead; rates compare
+# Concept 2: counts mislead; rates compare
 
 **Weeks 2 and 3** · used again on Days 14, 24 and 26
 
-> [!IMPORTANT]
-> A map of raw counts mostly shows where people (or buildings) are. To compare places fairly, divide by the right
-> denominator and turn the count into a rate.
+**A map of raw counts mostly shows where people (or buildings) are.** To compare places fairly, divide by the right
+denominator and turn the count into a rate.
 
-## You already know this from exposure
+## Choosing the denominator
 
-A bright patch in a photo might be a bright surface, or just a part of the frame that got more light. To compare
-surfaces you have to account for the light. Counts work the same way: a neighbourhood with many cafés might just have
-many people. Dividing by the population (or the area, or the number of homes) is like correcting for exposure before
-comparing brightness.
+A neighbourhood with many cafés might just have many people. Divide the count by what it naturally grows with and you
+get a rate you can compare: residents for things people use (cafés per 1,000 residents), homes for housing questions,
+area for things spread over the land (trees per km²).
 
 ## From points to a fair map
 
@@ -24,16 +22,15 @@ flowchart LR
     E --> F["Sequential colours<br/>and a methods note"]
 ```
 
-## Choosing classes is like setting levels
+## Choosing classes
 
-Before colouring a map, QGIS splits the values into classes. That's tonal mapping, and the methods behave like tools
-you know:
+Before colouring a map, QGIS splits the values into classes. The method changes what the map seems to say:
 
-| Method | Photo equivalent | Good for | Risk |
+| Method | What it does | Good for | Risk |
 | --- | --- | --- | --- |
-| Equal interval | Linear levels | Data spread evenly | Skewed data ends up almost all in one class |
-| Quantile (equal count) | Histogram equalization | Ranking places | Tiny differences look dramatic, the way equalization amplifies noise |
-| Natural breaks (Jenks) | Placing breaks at gaps in the histogram | Data with clear clusters | Breaks are hard to explain to readers |
+| Equal interval | Splits the range of values into equal steps | Data spread evenly | Skewed data ends up almost all in one class |
+| Quantile (equal count) | Puts the same number of areas in each class | Ranking places | Tiny differences look dramatic |
+| Natural breaks (Jenks) | Groups similar values, with breaks at the natural gaps | Data with clear clusters | Breaks are hard to explain to readers |
 
 **Always look at the histogram first.** QGIS shows it in the Graduated symbology panel.
 
@@ -44,8 +41,8 @@ and they fail for colour-blind readers.
 ## Small numbers are noisy
 
 A statistical sector with 20 residents and 2 cafés has 100 cafés per 1,000 residents. That's not a café capital,
-it's noise, like a few photons in a dark exposure. Hide or merge areas below a threshold (for example, fewer than 100
-residents) and say so in the legend.
+it's noise: one café more or fewer moves the rate by 50. Hide or merge areas below a threshold (for example, fewer
+than 100 residents) and say so in the legend.
 
 ## The worked numbers
 
@@ -59,7 +56,7 @@ residents) and say so in the legend.
 1. **Mapping raw counts** and calling the darkest area "the worst". It's usually just the biggest or most populated.
 2. **Trusting the default classification.** QGIS defaults are a starting point, not a decision.
 3. **Comparing rates across different-sized areas** without saying so. Results change with the areas you count in
-   (the *modifiable areal unit problem*), the way cropping changes what a photo seems to say.
+   (the *modifiable areal unit problem*).
 
 ## Check yourself
 

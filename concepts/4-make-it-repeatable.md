@@ -1,15 +1,13 @@
-# Big idea 4: make it repeatable
+# Concept 4: make it repeatable
 
 **Weeks 5 and 6** · in practice from Day 1 (folders, journal, recipe book)
 
-> [!IMPORTANT]
-> Someone else, or you in six months, should be able to repeat your work and get the same answer. That's what makes
-> a map trustworthy, and it's what editors and employers look for.
+**Someone else, or you in six months, should be able to repeat your work and get the same answer.** That's what makes
+a map trustworthy, and it's what editors and employers look for.
 
-## You already know this from non-destructive editing
+## The shape of repeatable work
 
-Lightroom never changes your raw file. It records each adjustment as a list you can replay, change or undo, and the
-export is made fresh from the original plus the list. Good GIS work has the same shape:
+The original data is never changed. Every step is recorded, so every output can be made again from the originals:
 
 ```mermaid
 flowchart LR
@@ -21,7 +19,7 @@ flowchart LR
 
 ## How this plan builds the habit
 
-- **Raw data stays raw.** Downloads go in `data/raw/` and are never edited, like a raw file.
+- **Raw data stays raw.** Downloads go in `data/raw/` and are never edited.
 - **Every step is recorded.** QGIS writes the Python for every tool you run (*Processing → History*). The Graphical
   Modeler chains steps into a workflow you can run again. In Weeks 5 and 6 you'll write the same analysis in SQL and Python.
 - **Checks with known answers.** The worked examples tell you what number to expect. In Weeks 5 and 6 you'll get the same

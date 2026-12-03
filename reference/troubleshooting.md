@@ -12,7 +12,7 @@ isn't here, work through the [getting unstuck](learning-with-ai.md#getting-unstu
 | Layer is hundreds of kilometres away (the Baltic, the Atlantic) | Wrong CRS label, often Belgian Lambert 72 (31370) and Lambert 2008 (3812) mixed up | Find the right CRS from the data's documentation, then *Assign projection* (don't reproject) |
 | Points in the sea off West Africa | Rows with missing coordinates were read as 0, 0 | Filter out empty coordinates, and count them for your methods note |
 | Points in the Indian Ocean off Somalia, not Belgium | Latitude and longitude swapped | In the import dialog, X = longitude, Y = latitude |
-| Buffer covers the whole world | Layer is in degrees (EPSG:4326) | Reproject to EPSG:31370 or 3812 first ([big idea 1](../concepts/1-every-map-distorts.md)) |
+| Buffer covers the whole world | Layer is in degrees (EPSG:4326) | Reproject to EPSG:31370 or 3812 first ([concept 1](../concepts/1-every-map-distorts.md)) |
 | Areas look about 2.5× too big | Measured in Web Mercator (EPSG:3857) | Measure in a Belgian Lambert CRS |
 
 ## Tables, joins and numbers

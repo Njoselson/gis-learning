@@ -1,26 +1,22 @@
-# Big idea 3: where and when need evidence
+# Concept 3: where and when need evidence
 
 **Weeks 3 to 5** · used again on Days 28 and 29
 
-> [!IMPORTANT]
-> A location or a time is a claim, like a caption. Before you publish it, find at least two independent pieces of
-> evidence, and say how sure you are.
+**A location or a time is a claim.** Before you publish it, find at least two independent pieces of evidence, and say
+how sure you are.
 
-## Part 1: a satellite image is a photo with more channels
+## Part 1: reading satellite images
 
-Everything you know about digital images carries over:
-
-| Photography | Satellite imagery |
+| Term | Meaning |
 | --- | --- |
-| Pixel | A patch of ground: one Sentinel-2 pixel covers 10 × 10 m |
-| Colour channels (R, G, B) | **Bands**: red, green, blue, plus near-infrared and others your camera can't see |
-| Megapixels | **Spatial resolution** (metres per pixel) |
-| Burst rate | **Temporal resolution** (how often the same place is photographed: every few days for Sentinel-2) |
-| Bit depth, colour range | **Spectral resolution** (how many bands, and how narrow) |
-| Infrared film (Aerochrome) | **False colour**: near-infrared shown as red, so healthy plants glow red |
+| **Spatial resolution** | How much ground one pixel covers: 10 × 10 m for Sentinel-2's visible and near-infrared bands |
+| **Bands** | Separate layers for different ranges of light: red, green, blue, plus near-infrared and others the eye can't see |
+| **Temporal resolution** | How often the same place is imaged: every few days for Sentinel-2 |
+| **Spectral resolution** | How many bands there are, and how narrow each one is |
+| **False colour** | Near-infrared shown as red, so healthy plants look red |
 
-Plants turn red in false colour for the same reason they did on Aerochrome: healthy leaves reflect near-infrared light
-strongly. The **NDVI** (normalised difference vegetation index) turns that into a number:
+Plants look red in false colour because healthy leaves reflect near-infrared light strongly. The **NDVI** (normalised
+difference vegetation index) turns that into a number:
 NDVI = (near-infrared − red) / (near-infrared + red). Dense forest scores high (above about 0.6), streets and roofs
 near zero, and water below zero.
 
@@ -34,13 +30,6 @@ flowchart TD
     T --> C
     C --> E["Ethics check<br/>who could this location harm?"]
 ```
-
-## Your photographer's advantage
-
-- **You read light.** Sun-position apps help you plan a shot: pick a place and a date, and see where the light falls.
-  Chronolocation runs that backwards: from the light in a photo, work out the time.
-- **You know lenses.** Focal length and perspective tell you roughly where a camera stood and how far away things were.
-- **You know metadata.** You know how easily EXIF data is lost, stripped or edited, so you won't treat it as proof.
 
 ## Common mistakes
 

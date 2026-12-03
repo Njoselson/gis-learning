@@ -1,6 +1,6 @@
 # Week 2: from your photos to fair counts
 
-**Big ideas:** finish [every flat map distorts something](../concepts/1-every-map-distorts.md) with your view cones,
+**Concepts:** finish [every flat map distorts something](../concepts/1-every-map-distorts.md) with your view cones,
 then start [counts mislead; rates compare](../concepts/2-counts-vs-rates.md). Read it on Day 8.
 
 **By Friday you can:** draw what each photo's lens could see, finish a printed photo-walk map, join tables to shapes,
@@ -15,20 +15,16 @@ a step says *which tool?*, find it in your recipe book or the Processing Toolbox
 
 ## Day 6: view cones
 
-> [!IMPORTANT]
-> **Big idea:** a view cone is the lens's field of view drawn on the map: a wedge from where you stood, pointing where
-> you faced, as wide as the lens could see.
-
-**Why it matters:** the wedge shows readers what the photographer saw, and it's a quick test of a claim: could a photo
-of that building have been taken from there?
+**A view cone is the lens's field of view drawn on the map:** a wedge from where you stood, pointing where you faced,
+as wide as the lens could see.
 
 ### Learn (80 min)
 
 - [ ] QGIS User Manual: **Create wedge buffers** (Processing Toolbox help panel)
 - [ ] QGIS User Manual: the **data-defined override** button (search "data defined override"). It lets a tool take a
       value from a field, feature by feature, instead of one number for every feature
-- [ ] Re-read the units section of [big idea 1](../concepts/1-every-map-distorts.md): wedges, like buffers, are measured
-      in the layer's units
+- [ ] Re-read the common mistakes in [concept 1](../concepts/1-every-map-distorts.md): wedges, like buffers, are
+      measured in the layer's units
 
 ### Worked example: one wedge you can check
 
@@ -100,15 +96,14 @@ Open your Week 1 project (`work/week-1/week1.qgz`): the photo layer and its join
 
 ## Day 8: joining tables
 
-> [!IMPORTANT]
-> **Big idea:** data often comes in two pieces: shapes in one file, numbers in another. A **join** matches them on a
-> shared code, and the code must match exactly, character for character.
+**Data often comes in two pieces: shapes in one file, numbers in another.** A **join** matches them on a shared code,
+and the code must match exactly, character for character.
 
 **Why it matters:** almost every statistics map (population, income, housing) is built this way.
 
 ### Learn (80 min)
 
-- [ ] Read [big idea 2](../concepts/2-counts-vs-rates.md)
+- [ ] Read [concept 2](../concepts/2-counts-vs-rates.md)
 - [ ] Course: **Concept: Joins** and **2.1 Table Join**
 
 ### Worked example: New York population by neighbourhood
@@ -173,9 +168,8 @@ add the `Density` field (people per square mile).
 
 ## Day 9: getting points
 
-> [!IMPORTANT]
-> **Big idea:** points come from three places: coordinates in a table, addresses (geocoding), or a database like
-> OpenStreetMap. Each has gaps, and the gaps are rarely random.
+**Points come from three places:** coordinates in a table, addresses (geocoding), or a database like OpenStreetMap.
+Each has gaps, and the gaps are rarely random.
 
 **Why it matters:** you're choosing the subject of your next portfolio piece. Pick something you can photograph and count.
 
@@ -243,15 +237,14 @@ changes every day, and Bengaluru has opened stations since. This is why a method
 
 ## Day 10: counting and rates
 
-> [!IMPORTANT]
-> **Big idea:** a count only means something next to its denominator. Divide, guard the small numbers, and compare.
+**A count only means something next to its denominator.** Divide, guard the small numbers, and compare.
 
-**Why it matters:** this is the step that separates analysis from decoration.
+**Why it matters:** a map of raw counts mostly shows where people live, whatever it's meant to be about.
 
 ### Learn (80 min)
 
 - [ ] QGIS User Manual: **Count points in polygon** and **Raster layer statistics** (Processing Toolbox help panels)
-- [ ] Re-read the "small numbers are noisy" section of [big idea 2](../concepts/2-counts-vs-rates.md)
+- [ ] Re-read the "small numbers are noisy" section of [concept 2](../concepts/2-counts-vs-rates.md)
 
 ### Worked example: are Bengaluru's pubs near the metro?
 

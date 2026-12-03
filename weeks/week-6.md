@@ -1,6 +1,6 @@
 # Week 6: code and publishing
 
-**Big idea:** [make it repeatable](../concepts/4-make-it-repeatable.md).
+**Concept:** [make it repeatable](../concepts/4-make-it-repeatable.md).
 
 **By the end you can:** repeat an analysis in Python and get the same numbers as QGIS and SQL, publish an
 interactive map, and present your work as a finished photo story and a portfolio page.
@@ -16,9 +16,8 @@ If you fall behind, cut the Day 27 qgis2web comparison before cutting anything o
 
 ## Day 26: the same analysis in Python
 
-> [!IMPORTANT]
-> **Big idea:** when three methods (QGIS, SQL, Python) give the same number, you understand the analysis. When they
-> don't, finding out why teaches you more than anything else.
+**When three methods (QGIS, SQL, Python) give the same number, you understand the analysis.** When they don't, track
+down why: usually one of them did a step differently.
 
 **Brief:** redo Day 10 in Python with geopandas, and get the numbers to match.
 
@@ -55,9 +54,8 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 
 ## Day 27: web maps
 
-> [!IMPORTANT]
-> **Big idea:** a web map is a page that loads map tiles and your data in the reader's browser. Your data has to be
-> in latitude and longitude (EPSG:4326), and anything you upload is public.
+**A web map is a page that loads map tiles and your data in the reader's browser.** Your data has to be in latitude
+and longitude (EPSG:4326), and anything you upload is public.
 
 **Brief:** your photo walk as an interactive map, published at a public link.
 
@@ -101,9 +99,8 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 
 ## Day 28: the photo story map, planning
 
-> [!IMPORTANT]
-> **Big idea:** a story map is a photo essay where the map is part of the sequence. Plan it like an edit: the
-> order, the pacing, what each frame adds.
+**A story map is a sequence of photos and text, with a map that moves as the story does.** Plan the order before you
+build: what each chapter adds, and where the map goes next.
 
 **Brief:** choose the story, select the photos, and get a working draft of the template with your first three chapters.
 
@@ -150,7 +147,7 @@ in your journal (a filter applied in one tool only? a point exactly on a boundar
 - [ ] Published with Netlify Drop; link saved in `portfolio/05-story-map/`
 - [ ] [Rubric](../reference/rubrics.md#piece-5-photo-story-map) scored, and the weakest criterion fixed
 
-## Day 30: ship it
+## Day 30: finish and publish
 
 - [ ] **Portfolio page:** copy [exercises/portfolio-page/](../exercises/portfolio-page/), fill in your five pieces
       (image, two sentences, tools, link), and publish it with Netlify Drop

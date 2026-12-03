@@ -1,19 +1,15 @@
-# Big idea 1: every flat map distorts something
+# Concept 1: every flat map distorts something
 
 **Week 1** · used again on Days 6, 12 and 24
 
-> [!IMPORTANT]
-> The Earth is round and maps are flat. Every way of flattening it distorts something: size, shape, distance or direction.
-> You choose which distortion you can live with, based on what you're measuring.
+**Every way of flattening the Earth onto a map distorts something: size, shape, distance or direction.** You choose
+which distortion you can live with, based on what you're measuring.
 
-## You already know this from lenses
+## Projections
 
-A lens projects a three-dimensional scene onto a flat sensor, and no lens gets everything right. A rectilinear wide
-angle keeps straight lines straight but stretches things near the corners. A fisheye takes in more of the scene but
-bends the lines. You pick the lens for the shot.
-
-A **map projection** is the same choice for the whole Earth. Some projections keep **areas** true (use them when you
-compare sizes or densities). Some keep **local shapes and angles** true (good for street maps). None keeps everything true.
+A **map projection** is a method for flattening the Earth. Some projections keep **areas** true (use them when you
+compare sizes or densities). Some keep **local shapes and angles** true (good for street maps). None keeps everything
+true.
 
 ## What a coordinate reference system is
 
@@ -26,7 +22,7 @@ A **coordinate reference system (CRS)** tells the software what your numbers mea
 ```mermaid
 flowchart LR
     E["The Earth"] --> G["Geographic CRS<br/>latitude and longitude, degrees<br/>EPSG:4326: GPS, photo EXIF"]
-    G -->|"a projection: the lens"| P["Projected CRS<br/>x and y in metres"]
+    G -->|"a projection"| P["Projected CRS<br/>x and y in metres"]
     P --> A["Equal-area: true sizes<br/>EPSG:8857 Equal Earth (world maps)"]
     P --> C["Conformal: true local shapes<br/>EPSG:31370 and EPSG:3812, Belgian Lambert"]
     P --> W["Web Mercator: made for web tiles<br/>sizes inflated away from the equator<br/>EPSG:3857"]

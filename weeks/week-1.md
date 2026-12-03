@@ -1,6 +1,6 @@
 # Week 1: maps and coordinates
 
-**Big idea:** [every flat map distorts something](../concepts/1-every-map-distorts.md). Read it on Day 2.
+**Concept:** [every flat map distorts something](../concepts/1-every-map-distorts.md). Read it on Day 2.
 
 **By Friday you can:** load and style data in QGIS, choose a coordinate system on purpose, lay out a map ready to
 print, and turn a folder of your photos into a map layer.
@@ -17,12 +17,8 @@ data in `data/raw/introduction_to_qgis/`.
 
 ## Day 1: layers, attributes and your first map
 
-> [!IMPORTANT]
-> **Big idea:** a GIS map is a stack of layers. Each layer is geometry (points, lines or polygons) plus a table of
-> attributes, one row per feature.
-
-**Why it matters:** it's the same as layers in an editing app, except every pixel or shape knows where on Earth it is,
-and each feature has data you can query.
+**A GIS map is a stack of layers.** Each layer is geometry (points, lines or polygons) plus a table of attributes, one
+row per feature.
 
 ### Learn (80 min)
 
@@ -80,23 +76,22 @@ and each feature has data you can query.
 ### Before you stop (20 min)
 
 - **Recipe book:** adding layers; delimited text; filtering, then saving the filtered layer; dissolving.
-- **Explain it back:** in three sentences for a friend: what's a layer, and what's an attribute table?
+- **Explain it back:** in three sentences, what's a layer, and what's an attribute table?
 - **Recall questions for tomorrow:** What's the difference between vector and raster data? What's one row in an attribute table? Why dissolve?
 
 ---
 
 ## Day 2: coordinate systems
 
-> [!IMPORTANT]
-> **Big idea:** a coordinate system says what your numbers mean. Measure distances and areas only in a projected
-> system in metres, never in degrees or Web Mercator.
+**A coordinate system says what your numbers mean.** Measure distances and areas only in a projected system in
+metres, never in degrees or Web Mercator.
 
-**Why it matters:** "within 500 m of the station" is wrong if the buffer was drawn in degrees. This mistake turns up
-in published maps all the time.
+**Why it matters:** "within 500 m of the station" is wrong if the buffer was drawn in degrees, and areas measured in
+Web Mercator come out 2.5× too big in Brussels.
 
 ### Learn (80 min)
 
-- [ ] Read [big idea 1](../concepts/1-every-map-distorts.md) (15 min)
+- [ ] Read [concept 1](../concepts/1-every-map-distorts.md) (15 min)
 - [ ] Gentle Introduction: **Coordinate Reference Systems**
 - [ ] Look up EPSG:4326, EPSG:3857, EPSG:31370 and EPSG:3812 on [epsg.io](https://epsg.io): note each one's units
 
@@ -148,17 +143,14 @@ in published maps all the time.
 ### Before you stop (20 min)
 
 - **Recipe book:** reproject layer; `area($geometry)`; *Assign projection* vs *Reproject layer*.
-- **Explain it back:** using a lens comparison, explain why every flat map distorts something.
+- **Explain it back:** why does every flat map distort something, and how do you choose what to give up?
 - **Recall questions:** Which EPSG code would you use to measure distances in Brussels? Why did the mislabelled layer jump 700 km? Why are areas 2.5× too big in Web Mercator in Brussels but only 1.74× in New York?
 
 ---
 
 ## Day 3: styling and labels
 
-> [!IMPORTANT]
-> **Big idea:** symbology is an editorial choice. Every colour, line weight and label either helps the reader or gets in the way.
-
-**Why it matters:** you already know how much framing and grading change a photo. Map styling does the same to data.
+**Symbology is an editorial choice.** Every colour, line weight and label either helps the reader or gets in the way.
 
 ### Learn (80 min)
 
@@ -200,8 +192,8 @@ labels at a scale of 1:5,000.
 ### Common mistake
 
 > [!WARNING]
-> Styling first and asking questions later. Decide what the map is for first, then style towards that.
-> A map of photo locations needs a quiet base map.
+> Styling before you've decided what the map is for. A map of photo locations, for example, needs a quiet base map,
+> so the photos stand out.
 
 ### Before you stop (20 min)
 
@@ -213,10 +205,7 @@ labels at a scale of 1:5,000.
 
 ## Day 4: print layouts
 
-> [!IMPORTANT]
-> **Big idea:** a map isn't finished until a stranger can read it without you: title, legend, scale, credits.
-
-**Why it matters:** this is the step that turns analysis into something you can print, publish or put in a portfolio.
+**A map isn't finished until a stranger can read it without you:** title, legend, scale, credits.
 
 ### Learn (80 min)
 
@@ -247,7 +236,7 @@ should match closely; fonts and colours are up to you.
 <details>
 <summary>Check your answer</summary>
 
-Hold the PNG at arm's length: can you read the title and street names? Does the inset show where in Brussels this is?
+Print it, or fit the whole page on screen and step back: can you read the title and street names? Does the inset show where in Brussels this is?
 Does the scale bar say metres? Is the OpenStreetMap credit there? (It's a licence requirement, not a courtesy.)
 
 </details>
@@ -270,12 +259,11 @@ Does the scale bar say metres? Is the OpenStreetMap credit there? (It's a licenc
 
 ## Day 5: your photos on the map
 
-> [!IMPORTANT]
-> **Big idea:** a photo's metadata is spatial data. Position, compass direction and focal length together describe
-> a wedge of the world: what the camera could see. Today the metadata becomes a layer; on Monday you draw the wedges.
+**A photo's metadata is spatial data.** Position, compass direction and focal length together describe a wedge of the
+world: what the camera could see. Today the metadata becomes a layer; on Monday you draw the wedges.
 
-**Why it matters:** this is where your photography and GIS meet. The same wedge is used to plan shots, to show readers
-what a photographer saw, and to check whether a photo could have been taken where someone claims.
+**Why it matters:** the same wedge is used to plan shots, to show readers what a photographer saw, and to check
+whether a photo could have been taken where someone claims.
 
 ### Learn (80 min)
 
