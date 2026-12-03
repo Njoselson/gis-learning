@@ -9,7 +9,31 @@ Mac and Windows.
 > and Command Prompt on Windows (search for "cmd"; both are already installed). On Windows, prefer Command Prompt
 > over PowerShell for this plan: PowerShell's `>` saves files in an encoding QGIS reads badly.
 
-## 1. QGIS (30 min)
+## 1. Get the plan onto your computer (15 min)
+
+You'll work inside a copy of this plan's folder: the course data, your journal and your QGIS projects all go in it.
+
+1. Make a free account at github.com. If the plan's repository is private, you'll get an email inviting you to it:
+   accept it.
+2. Install **GitHub Desktop** (desktop.github.com, free) and sign in with that account.
+3. *File → Clone repository*, pick `gis-learning` from the list (or paste the plan's GitHub address in the *URL* tab),
+   and set *Local path* to a folder that isn't synced to the cloud. On many computers the Documents folder syncs to
+   iCloud Drive or OneDrive, and syncing can corrupt QGIS files while they're open. Your home folder is safe: the one
+   with the house icon in Finder on a Mac, or `C:\Users\<your name>` on Windows.
+4. Open the new `gis-learning` folder: `data/`, `journal/`, `work/` and the rest are inside.
+
+**At the end of each day,** type a one-line summary in GitHub Desktop (bottom left) and click *Commit to main*. Each
+commit is a saved version of the whole folder that you can go back to. Downloads in `data/` and large files such as
+`.tif` rasters are left out: you can download or remake them. Commits stay on your computer. If you've been invited to
+the repository, *Push origin* also copies them to GitHub, where its owner can see them.
+
+**To get fixes to the plan,** click *Fetch origin*, then *Pull origin* if it appears.
+
+**If you'd rather not use git:** on the plan's GitHub page, click *Code → Download ZIP* and unzip it into your home
+folder. Everything else works the same, but fixes won't reach you, and on Day 26 you'll save a copy of the folder
+instead of committing.
+
+## 2. QGIS (30 min)
 
 The main tool for all six weeks.
 
@@ -30,7 +54,7 @@ in French or Dutch, switch it: *Settings → Options → General*, tick *Overrid
 interface and for the locale, and restart QGIS. The English locale also shows decimals with dots, which web maps need
 in Week 6.
 
-## 2. Course data (20 min)
+## 3. Course data (20 min)
 
 The worked examples use the free **Spatial Thoughts** course *Introduction to QGIS* and its data package. Unlike
 OpenStreetMap, the package doesn't change from day to day, so your answers can be checked exactly. (The checks in this
@@ -46,9 +70,9 @@ numbers is far off, that's one thing to rule out.)
 4. Do the course's **Configuration and Setup** section: it switches on the toolbars the course uses and installs two
    plugins, QuickMapServices and QuickOSM.
 
-## 3. Photo metadata: ExifTool and a test export (30 min)
+## 4. Photo metadata: ExifTool and a test export (30 min)
 
-You know cameras; this checks that location data survives your workflow.
+This checks that location data survives the trip from your camera or phone to your computer.
 
 **Install ExifTool:**
 
@@ -68,7 +92,9 @@ then run `exiftool -GPSPosition yourphoto.jpg`. If you see coordinates, you're s
   record a GPX track on your phone and add locations afterwards (Week 1, Day 5 stretch).
 - **Lightroom or Capture One exports:** check that the export settings don't remove location information.
 
-## 4. Folders (5 min)
+## 5. Folders (5 min)
+
+These are already in the plan's folder. Keep your files in them, so every path in the plan works:
 
 ```text
 data/raw/          downloads, exactly as they came (never save outputs here)
@@ -77,7 +103,7 @@ work/week-1/ ...   one QGIS project (.qgz) per week
 journal/           copy TEMPLATE.md to day-00.md, day-01.md, ...
 ```
 
-## 5. Accounts and installs for later weeks (30 min)
+## 6. Accounts and installs for later weeks (30 min)
 
 You can do these now or when you reach them.
 
@@ -94,16 +120,15 @@ You can do these now or when you reach them.
 | Week 6 | **Netlify** account (free), for publishing pages | app.netlify.com/drop | Same |
 | Any time | **Anki** (free flashcards, optional) | apps.ankiweb.net | Same |
 
-## 6. Free AI helpers (20 min)
+## 7. Free AI helpers (15 min)
 
 The plan uses free AI plans only: you never need a credit card. What each tool is for, and the rules for using AI
 without skipping the learning, are in [learning with free AI](reference/learning-with-ai.md).
 
 - **A free AI chat account** for explanations: Claude (claude.ai), ChatGPT or Gemini. The Python course in Week 5
   recommends Claude's free plan.
-- **A GitHub account** (github.com, free): Copilot uses it, and it's how you reach this plan's repository online.
 - **VS Code** (code.visualstudio.com, free) with **GitHub Copilot Free**: in VS Code's Copilot panel, sign in with
-  your GitHub account; accounts without a paid plan get Copilot Free. You'll use its agent mode in Weeks 5 and 6, so
+  the GitHub account from section 1; accounts without a paid plan get Copilot Free. You'll use its agent mode in Weeks 5 and 6, so
   save the limited monthly allowance for then.
 - **Later, if you need them:** Google Antigravity's free Individual plan, or OpenAI Codex with a free ChatGPT account,
   when Copilot's allowance runs out; Google Colab's Learn Mode for Python practice.
@@ -112,10 +137,11 @@ If a tool asks for payment details, stop: nothing in this plan needs them.
 
 ## Day 0 checklist
 
+- [ ] The plan's folder on your computer (cloned with GitHub Desktop, or unzipped), outside any cloud-synced folder
 - [ ] QGIS opens; version noted; menus in English
 - [ ] Course data unzipped, with `data/raw/introduction_to_qgis/significant_earthquakes_2000_2020.tsv` where it should be
 - [ ] The course's Configuration and Setup done (toolbars, QuickMapServices, QuickOSM)
 - [ ] `exiftool -ver` works, and a test photo shows coordinates with `exiftool -GPSPosition`
 - [ ] Datawrapper and Copernicus accounts made (or noted for later)
-- [ ] Read [learning with free AI](reference/learning-with-ai.md); free AI chat and GitHub accounts made
+- [ ] Read [learning with free AI](reference/learning-with-ai.md); free AI chat account made; VS Code signed in with GitHub
 - [ ] `journal/day-00.md` written: what you already know about maps, and what you want to be able to make

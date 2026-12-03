@@ -65,14 +65,14 @@ and screen work when it's dark.
 The pages are Markdown files. If you're reading this on a website that shows the folded answers and diagrams, you're
 set. Otherwise open them in a Markdown viewer rather than a plain text editor: the answers are folded away under
 *Check your answer* and only open with a click in a viewer. VS Code's preview works on Mac and Windows (open the
-folder, then *Open Preview*, Cmd/Ctrl+Shift+V), and you'll use it for free AI coding help later ([SETUP.md](SETUP.md), section 6).
+folder, then *Open Preview*, Cmd/Ctrl+Shift+V), and you'll use it for free AI coding help later ([SETUP.md](SETUP.md), section 7).
 The diagrams on the concept pages need its free *Markdown Preview Mermaid Support* extension; without it they show as
 text, which still reads in order.
 
 ## Start here
 
 1. Read [learning with free AI](reference/learning-with-ai.md) (10 minutes).
-2. Do **Day 0** in [SETUP.md](SETUP.md) (about 2½ hours).
+2. Do **Day 0** in [SETUP.md](SETUP.md) (about 2½ hours). It starts with getting this plan onto your computer.
 3. Open [Week 1](weeks/week-1.md).
 
 Keep [troubleshooting](reference/troubleshooting.md) and the [glossary](reference/glossary.md) open in a tab.

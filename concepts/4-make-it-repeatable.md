@@ -25,8 +25,8 @@ flowchart LR
 - **Checks with known answers.** The worked examples tell you what number to expect. In Weeks 5 and 6 you'll get the same
   number three ways: clicking in QGIS, SQL in DuckDB, and Python.
 - **Methods notes.** Each portfolio piece says where the data came from, what you did to it, and what it can't tell you.
-- **Version history (optional).** This folder is a git repository. If you use git, commit at the end of each day so
-  you can go back to any earlier version. If you don't, your journal is the record.
+- **Version history.** If you cloned this folder with GitHub Desktop (Day 0), commit at the end of each day, so you
+  can go back to any earlier version. If you downloaded the ZIP, your journal is the record.
 
 ## Common mistakes
 

@@ -34,7 +34,7 @@ isn't here, work through the [getting unstuck](learning-with-ai.md#getting-unstu
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |
-| *Import geotagged photos* finds no photos | Location stripped on the way to the computer, or HEIC files | Check with `exiftool -GPSPosition photo.jpg`; export JPEGs; see [SETUP.md](../SETUP.md) section 3 |
+| *Import geotagged photos* finds no photos | Location stripped on the way to the computer, or HEIC files | Check with `exiftool -GPSPosition photo.jpg`; export JPEGs; see [SETUP.md](../SETUP.md) section 4 |
 | `exiftool` not found (Windows) | The program wasn't renamed, or isn't where the terminal looks | Follow the Windows steps on exiftool.org: `exiftool.exe` with its `exiftool_files` folder next to it, in a folder on your PATH |
 | Mac won't open the ExifTool installer (or QGIS) | macOS 15 and later block files Apple hasn't checked | *System Settings → Privacy & Security*, scroll down, *Open Anyway*. (Control-click → Open no longer works) |
 | CSV from ExifTool loads as gibberish (Windows) | PowerShell's `>` saved it as UTF-16 | Run the command in Command Prompt instead |
