@@ -33,15 +33,24 @@ wrong. **3 Portfolio-ready** means you'd send it with a job application.
 | **Methods note** | A list of sources | Sources, steps and dates | Also decisions and limits, including your ground-truth check |
 | **Interactive version** | None | Datawrapper map with tooltips | Tooltips show rate *and* count; it works on a phone |
 
-## Piece 3: before and after, or verification
+## Piece 3: before and after
 
 | Criterion | 1 Working | 2 Solid | 3 Portfolio-ready |
 | --- | --- | --- | --- |
-| **Comparison or evidence** | Two images, or one match | Same scale and extent, or three matched features | Plus your own photo today, or a second independent method for the time |
+| **Comparison** | Two images of the place | Same area, scale and season, side by side | Plus your own photo of the place today, and an outline of what changed |
 | **Dates and sources** | Some | Every image dated and credited | And checked against each source's terms of use |
-| **Confidence** | Not stated | Stated | Stated, with what would change your mind |
+| **Caption** | Says what changed | Says what changed and how you know | Also says what the images can't show |
 
-## Piece 4: photo story map
+## Piece 4: verification case file
+
+| Criterion | 1 Working | 2 Solid | 3 Portfolio-ready |
+| --- | --- | --- | --- |
+| **Provenance** | Not checked | Earliest copy you could find, with its date | And how the image travelled from there |
+| **Location** | A candidate place | Three independent matched features, shown side by side | Plus a check from the camera position: a view cone or a sightline |
+| **Time** | A guess | A window from one method | Two independent methods that agree |
+| **Confidence** | Not stated | Stated in the plan's four words | Stated, with what would change your mind |
+
+## Piece 5: photo story map
 
 | Criterion | 1 Working | 2 Solid | 3 Portfolio-ready |
 | --- | --- | --- | --- |
@@ -51,8 +60,8 @@ wrong. **3 Portfolio-ready** means you'd send it with a job application.
 
 ## Weekly review (30 minutes)
 
-For the build day at the end of each week, with whoever reviews the work (a friend, a mentor, someone who works in GIS
-or journalism). The reviewer doesn't need to know GIS: the rubric does the work.
+Every Friday, with whoever reviews the work (a friend, a mentor, someone who works in GIS or journalism), on the
+piece you finished that week. The reviewer doesn't need to know GIS: the rubric does the work.
 
 | Time | What happens |
 | --- | --- |

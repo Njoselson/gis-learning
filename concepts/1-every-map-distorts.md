@@ -1,6 +1,6 @@
 # Big idea 1: every flat map distorts something
 
-**Week 1** · used again on Days 5, 12 and 22
+**Week 1** · used again on Days 6, 12 and 24
 
 > [!IMPORTANT]
 > The Earth is round and maps are flat. Every way of flattening it distorts something: size, shape, distance or direction.

@@ -39,7 +39,7 @@ isn't here, work through [learning without AI](learning-without-ai.md), and add 
 | Mac won't open the ExifTool installer (or QGIS) | macOS 15 and later block files Apple hasn't checked | *System Settings → Privacy & Security*, scroll down, *Open Anyway*. (Control-click → Open no longer works) |
 | CSV from ExifTool loads as gibberish (Windows) | PowerShell's `>` saved it as UTF-16 | Run the command in Command Prompt instead |
 | No view cone for some photos | No compass direction recorded | Many cameras don't record it. Note which in your methods |
-| View cones far too wide or narrow | `FocalLengthIn35mmFormat` missing, so the formula used the wrong number | Use real focal length × crop factor (Day 5) |
+| View cones far too wide or narrow | `FocalLengthIn35mmFormat` missing, so the formula used the wrong number | Use real focal length × crop factor (Day 5's check) |
 | Photo times off by an hour | Daylight saving time, or the camera clock | Check `OffsetTimeOriginal`; compare with a photo of a clock |
 
 ## Imagery

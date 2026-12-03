@@ -38,12 +38,12 @@ QGIS writes Python for you every time you click, and it's exact, because it's wh
 - The **Graphical Modeler** (*Processing → Graphical Modeler*) chains tools into a workflow with no code,
   and can export the chain as a Python script.
 
-In Week 4 you'll use these to move from clicking to code: do it by hand once, then read the Python QGIS wrote.
+In Weeks 5 and 6 you'll use these to move from clicking to code: do it by hand once, then read the Python QGIS wrote.
 
 ## Remembering
 
 - **Recipe book** (`recipes.md`): every time you work out how to do something, write it down in 3–5 lines:
-  the task, the menu path or command, and the gotcha. By Week 4 this is your own reference manual, and the
+  the task, the menu path or command, and the gotcha. By Week 5 this is your own reference manual, and the
   closest thing you'll have to an assistant.
 - **Recall questions:** at the end of each day, write 3 questions about what you learned in your journal.
   Next morning, answer them **without looking**, then check. Recall that takes effort is what makes
@@ -55,7 +55,7 @@ In Week 4 you'll use these to move from clicking to code: do it by hand once, th
 
 - Every worked example has a "Check your answer" section with the numbers you should get. Open it only after you've finished.
 - Each week ends with a self-quiz (answers hidden under "Show answers"). Answer it in your journal first.
-- **Reproduce results two ways.** In Week 4 you'll redo your Week 2 analysis in SQL and in Python.
+- **Reproduce results two ways.** In Weeks 5 and 6 you'll redo your Day 10 analysis in SQL and in Python.
   If the numbers match QGIS, you understand it. If they don't, finding out why teaches you more than anything else.
 - **Show your work to someone.** Explaining a map to a friend shows you where it's unclear.
 - Use [map-checklist.md](map-checklist.md) on every map before you call it done.

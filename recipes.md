@@ -3,7 +3,7 @@
 Your own how-to notes. Every time you work out how to do something, add a recipe: what it does, the menu path or
 command, and the gotcha. Keep each to 3–5 lines, and group them by topic as the file grows.
 
-By Week 4 this is your reference manual, so write it for yourself on a bad day.
+By Week 5 this is your reference manual, so write it for yourself on a bad day.
 
 ## Example
 

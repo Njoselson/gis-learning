@@ -1,258 +1,320 @@
-# Week 4: make it repeatable, then publish
+# Week 4: then and now, where and when
 
-**Big idea:** [make it repeatable](../concepts/4-make-it-repeatable.md). Read it on Day 22.
+**Big idea:** [where and when need evidence](../concepts/3-where-and-when.md). Read its part 2 on Day 18.
 
-**By the end you can:** repeat an analysis in SQL and in Python and get the same numbers as QGIS, publish an
-interactive map, and present your work as a finished photo story and a portfolio page.
+**By Friday you can:** make a fair before/after of a Brussels place, work out where and when a photo was taken, and
+make your own data by tracing it, with a form that keeps it consistent.
 
-**Portfolio piece:** a **photo story map**: a scrolling web page where each photo is a chapter and the map moves to
-where it was taken. Template in [exercises/story-map/](../exercises/story-map/).
+**Portfolio piece:** a before/after of a Brussels place that changed (Day 17).
 
-**How much help this week:** a brief for each day and folded-away hints. Your recipe book is your main reference now.
-The coding starter files have the setup done and the steps written as `TODO`s; you write the code.
-
-There's no buffer day this week: Day 28 is for shipping. If you fall behind, cut the Day 22 Overture step and the Day 25
-qgis2web comparison before cutting anything on Days 26–28.
+**How much help this week:** goals and folded-away hints. Try for 20 minutes before opening them.
 
 ---
 
-## Day 22: spatial SQL
+## Day 16: Brussels then and now
 
 > [!IMPORTANT]
-> **Big idea:** SQL describes *what* you want ("count the points in each sector"), and the database works out how.
-> A query is a written, repeatable record of your analysis.
+> **Big idea:** a before/after is only fair if both images show the same area at the same scale, and each one's date
+> and source is stated.
 
-**Brief:** redo Day 10's count per sector in DuckDB, and match QGIS exactly.
+**Why it matters:** before/afters are some of the most-read pieces in visual journalism. Brussels has aerial photos
+going back to 1930.
 
 ### Learn (80 min)
 
-- [ ] Read [big idea 4](../concepts/4-make-it-repeatable.md)
-- [ ] New to SQL? **SQLBolt** (sqlbolt.com), lessons 1 to 6: SELECT, WHERE, ORDER BY, JOIN, GROUP BY
-- [ ] DuckDB's spatial extension docs (duckdb.org/docs, *Extensions → Spatial*): `ST_Read`, `ST_Contains`, `COPY`
+- [ ] **BruCiel** (bruciel.brussels): Brussels aerial photos from different years, side by side. Find the years available
+- [ ] Brussels' **orthophotos** (UrbIS): in the [Geobru catalogue](https://geobru-geonetwork.irisnet.be/geonetwork/srv/eng/catalog.search),
+      search "ortho". You'll find recent years and historical ones (1944, 1953, 1961, 1987 and more). Open one
+      record and find its WMS address and licence
+- [ ] Training Manual: **Web Mapping Services** (how to add a WMS layer to QGIS)
 
-### Build
+### Worked example: measure the Grand-Place
 
-Work through [exercises/week-4/01-spatial-sql.sql](../exercises/week-4/01-spatial-sql.sql).
+1. Add the most recent orthophoto as a WMS layer: *Layer → Data Source Manager → WMS/WMTS*, *New*, paste the address
+   from the catalogue, *Connect*, and add the layer.
+2. Zoom to the Grand-Place at about 1:1,000.
+3. Measure its length and width with the *Measure Line* tool.
 
 <details>
 <summary>Check your answer</summary>
 
-- Your per-sector counts match the `NUMPOINTS` field from Day 10 for any three sectors you pick.
-- The total across sectors equals the number of points in `points.gpkg`.
-- Sectors with no points show 0, not missing (that's what `LEFT JOIN` and `count(p.geom)` are for).
+- The open square is roughly **110 m long and 65–70 m wide**. If you get kilometres or a tiny number, check the
+  measurement units in *Project → Properties → General*.
+- If the image is blank, zoom in further: many WMS layers only draw at street scales.
 
 </details>
 
-**Stretch:** follow the Overture Maps DuckDB guide (docs.overturemaps.org, *Getting data → DuckDB*) to download
-**places** for a small box around your neighbourhood. Compare Overture's cafés with OpenStreetMap's from Day 9: which
-source has more, and which matched your ground truth better?
+### Your turn: a Brussels place that changed
 
-### Before you stop (20 min)
+**Goal:** two dated images of one place, matched in area and scale, side by side in a layout, ready to finish tomorrow.
 
-- **Recipe book:** `ST_Read`; spatial join with `LEFT JOIN … ON ST_Contains`; `COPY … TO` a GeoPackage.
-- **Recall questions:** Why `LEFT JOIN` for counting? Why `count(p.geom)` rather than `count(*)`? What does `always_xy := true` fix?
-
----
-
-## Day 23: Python foundations
-
-> [!IMPORTANT]
-> **Big idea:** a script is a recipe the computer follows exactly, every time. You only need a small part of Python
-> to start: variables, lists, loops, functions and reading files.
-
-**Brief:** work through the core of the Python course, typing every example.
-
-### Learn and build (190 min, with breaks)
-
-- [ ] **Spatial Thoughts, Python Foundation for Spatial Analysis** (free): <https://courses.spatialthoughts.com/python-foundation.html>
-- [ ] Its **Installation and Setting up the Environment** section. You installed Miniforge on Day 0, so skip *Install
-      Conda* and start at *Create an Environment and Install Packages*. Where the course says Anaconda Powershell
-      Prompt, use the **Miniforge Prompt** app on Windows, or Terminal on a Mac. **Skip** the "Using AI-Coding
-      Assistance" section.
-- [ ] Today, in order: Using Jupyter Notebooks, Variables, Data Structures, String Operations, Loops and Conditionals,
-      Functions, The Python Standard Library, Third-party Modules. Then jump ahead to **Review of Common Python
-      Errors**: without an assistant to ask, reading errors is the skill that gets you unstuck
-- [ ] Change one thing in each example and predict the result before you run it
-
-<details>
-<summary>Check your answer</summary>
-
-Without looking anything up, write a function that takes a list of focal lengths and returns their horizontal fields
-of view (the Day 5 formula; `import math`, then `math.atan` and `math.degrees`). For 50 mm it should return about 39.6.
-
-</details>
-
-### Before you stop (20 min)
-
-- **Recipe book:** activating the course environment; starting JupyterLab; reading an error from the bottom up.
-- **Recall questions:** List vs dictionary? What does a `for` loop over a dictionary give you? Where in an error message is the actual problem?
-
----
-
-## Day 24: the same analysis in Python
-
-> [!IMPORTANT]
-> **Big idea:** when three methods (QGIS, SQL, Python) give the same number, you understand the analysis. When they
-> don't, finding out why teaches you more than anything else.
-
-**Brief:** redo Day 10 in Python with geopandas, and get the numbers to match.
-
-### Learn (80 min)
-
-- [ ] Python Foundation: **Reading Files**, **Reading CSV Files**, **Working with Pandas**, **Working with Geopandas**,
-      **Creating Spatial Data**, and **Writing Standalone Python Scripts** (today's exercise is a script you run from the terminal)
-- [ ] geopandas user guide (geopandas.org): **Managing projections** and **Merging data**
-
-### Build
-
-1. Work through [exercises/week-4/02-geopandas-rates.py](../exercises/week-4/02-geopandas-rates.py).
-2. **From clicks to code:** in QGIS, open *Processing → History*, find your Day 10 "Count points in polygon", and read
-   the Python. Run it in the QGIS Python Console (*Plugins → Python Console*).
-
-<details>
-<summary>Check your answer</summary>
-
-Your top 10 sectors by rate are the same in QGIS, SQL and Python, with the same counts. If one differs, write down why
-in your journal (a filter applied in one tool only? a point exactly on a boundary? a different input file?).
-
-</details>
-
-### Before you stop (20 min)
-
-- **Recipe book:** `to_crs`; `sjoin(predicate="within")`; `groupby().size()`; `merge`.
-- **Recall questions:** What does `predicate="within"` do? Why check both layers' CRS before a spatial join? Where does QGIS show the Python for a tool you ran?
-
----
-
-## Day 25: web maps
-
-> [!IMPORTANT]
-> **Big idea:** a web map is a page that loads map tiles and your data in the reader's browser. Your data has to be
-> in latitude and longitude (EPSG:4326), and anything you upload is public.
-
-**Brief:** your Week 1 photo walk as an interactive map, published at a public link.
-
-### Learn (80 min)
-
-- [ ] **MapLibre GL JS** examples (maplibre.org): "Display a map", "Draw GeoJSON points", "Display a popup on click",
-      and "Add a GeoJSON polygon" (the pattern for your view cones)
-- [ ] The **qgis2web** plugin: it exports a QGIS project as a web page
-- [ ] OpenFreeMap (openfreemap.org): free map tiles, no account needed
-
-### Build
-
-1. Export the photo points as `photos.geojson` (EPSG:4326) into `exercises/week-4/web-map/`, and work through the TODOs
-   in [index.html](../exercises/week-4/web-map/index.html). In the export dialog, untick the `photo` and `directory`
-   fields: they hold folder paths from your computer, often with your name in them. Everything else in the file
-   (exact points, times) will be public, so check it against your ethics policy (Day 19).
-2. Browsers block pages that load local files, so serve the folder: in the terminal, `cd exercises/week-4/web-map`, then
-   `python -m http.server 8000` with your course environment active (on Windows, in the Miniforge Prompt; on a Mac
-   without the environment, `python3 -m http.server 8000`), and open <http://localhost:8000>.
-3. Publish: drag the folder onto **Netlify Drop** (app.netlify.com/drop).
-4. Compare: export the same project with qgis2web. What did it do that you'd have had to write yourself?
+Ideas: the North Quarter (Quartier Nord / Noordwijk) around the North Station, largely demolished and rebuilt from the
+late 1960s; the central boulevards, made a pedestrian zone from 2015; the canal zone; a park or a site you've photographed.
 
 <details>
 <summary>Hints</summary>
 
-- Before uploading, use resized copies of your photos (1,600 pixels wide is plenty) with location data stripped where
-  it should be (Day 19).
-- Map blank? Open the browser's developer console (F12 on Windows, Cmd+Option+I on a Mac) and read the first red error.
-  Yellow warnings about images that "could not be loaded" come from the base map's style and are harmless.
+- Use BruCiel to find the years that show the change best. For the layout, use images you're allowed to publish:
+  orthophotos from the Geobru catalogue through their WMS (check each record's licence and credit the source), or
+  Sentinel-2 for large changes.
+- In the layout, put two map items side by side and set the same scale on both. Add a date and source to each.
 
 </details>
 
+### Common mistake
+
+> [!WARNING]
+> Different scales in the before and after. Readers compare sizes, so a building that "grew" may just be zoomed in.
+
 ### Before you stop (20 min)
 
-- **Recipe book:** GeoJSON export; `python -m http.server`; Netlify Drop; the browser console.
-- **Recall questions:** Why must web GeoJSON be EPSG:4326? Why can't you just double-click `index.html` here? What did you check before uploading photos?
+- **Recipe book:** adding a WMS; *Measure Line*; matching scale in two layout maps.
+- **Explain it back:** what makes a before/after fair?
+- **Recall questions:** Why state the date of each image? Where do Brussels' orthophotos come from? Why set both maps to the same scale?
 
 ---
 
-## Day 26: the photo story map, planning
+## Day 17: build day, portfolio piece 3
+
+**Brief:** a before/after of your Day 16 place: two matched images, dates and sources, a caption saying what changed
+and how you know, and one of your own photos of the place today.
+
+- [ ] Today's photo of the place (midday light), from a spot you mark on the map
+- [ ] Layout finished: both images at the same scale, each with its date and source, your photo, and a caption
+- [ ] Credits for every image, checked against each source's terms
+- [ ] The piece and a short write-up in `portfolio/03-before-after/`
+- [ ] [Rubric](../reference/rubrics.md#piece-3-before-and-after) scored, and the weakest criterion fixed
+
+---
+
+## Day 18: where was this taken?
 
 > [!IMPORTANT]
-> **Big idea:** a story map is a photo essay where the map is part of the sequence. Plan it like an edit: the
-> order, the pacing, what each frame adds.
+> **Big idea:** geolocation is a method, not a hunch: provenance, clues, candidates, then a match on at least three
+> independent features.
 
-**Brief:** choose the story, select the photos, and get a working draft of the template with your first three chapters.
+**Why it matters:** newsrooms and investigators verify photos and videos this way every day, and photographers are
+good at it because they read images closely.
 
-### Learn (60 min)
+### Learn (80 min)
 
-- [ ] Read [exercises/story-map/README.md](../exercises/story-map/README.md) and open the template's `index.html` in a browser
-- [ ] Look at two or three published scrolling map stories (search "scrollytelling map") and note how they pace text, photos and map moves
+- [ ] Read [big idea 3](../concepts/3-where-and-when.md), part 2
+- [ ] [verification-checklist.md](../reference/verification-checklist.md), the geolocation section
+- [ ] Bellingcat's guides (bellingcat.com/resources) and GIJN's (gijn.org) on geolocation
+- [ ] Tools: reverse image search (Google Lens, TinEye) for a photo's earliest copy; **Overpass Turbo**
+      (overpass-turbo.eu) and Bellingcat's **OpenStreetMap Search** (osm-search.bellingcat.com) to find places where
+      certain things are close together; **Mapillary** and Google Street View to confirm
 
-### Build (130 min)
+### Worked example: the Overpass search
 
-1. Pick the story: your Week 1 walk, your Week 2 subject, your Week 3 place, or something new. One sentence: *what will
-   the reader understand by the end?*
-2. Choose 6–10 photos, in order. For each: where it was taken, one or two sentences, and what the map should show
-   (close up, wide, angled).
-3. Fill in the first three chapters in `story.js`, and check the page in a browser after each one.
+In Overpass Turbo, zoom the map to central Brussels, type this out and run it. It finds bakeries within 50 m of a pharmacy:
+
+```text
+[out:json][timeout:60];
+nwr["amenity"="pharmacy"]({{bbox}})->.pharmacies;
+nwr["shop"="bakery"](around.pharmacies:50);
+out center;
+```
+
+Then change it: a different pair of features, a different distance.
+
+<details>
+<summary>Check your answer</summary>
+
+- `{{bbox}}` means "the area on screen", so zooming out finds more. If you get nothing, zoom out or increase 50.
+- This is how a clue like "a bakery next to a pharmacy" becomes a shortlist of street corners to check in Street View.
+
+</details>
+
+### Your turn: five known-answer photos
+
+**Goal:** geolocate five photos whose answer you can check, and record your confidence before checking.
 
 <details>
 <summary>Hints</summary>
 
-- Get coordinates from your QGIS photo layer (the Identify tool shows them) or by right-clicking in a web map.
-  Write them **longitude first**, with **dots** for decimals: `[4.3525, 50.8467]`. Most tools show latitude first,
-  and QGIS with French or Dutch settings may show commas, so check every pair.
-- A page that suddenly shows nothing usually means a missing comma or quote in `story.js`. The browser console
-  (F12, or Cmd+Option+I) gives the line number.
+- Swap 5 photos with a friend, with the location removed first (`exiftool -gps:all= photo.jpg` does it; Day 22 covers
+  this properly). Or ask someone to send you 5 photos from places you don't know.
+- Brussels clues: street signs in both French and Dutch mean you're in the Brussels region; STIB stop signs; Belgian
+  number plates (red characters on white).
+- Write your answer, your confidence (confirmed, likely, possible) and the clues you used *before* checking.
 
 </details>
 
+### Common mistake
+
+> [!WARNING]
+> Confirming on one matching feature. Lots of corners have a bakery. Match three independent things.
+
 ### Before you stop (20 min)
 
-- **Explain it back:** in two sentences, what's your story about, and why does it need a map?
+- **Recipe book:** the Overpass `around` query; your geolocation steps in order.
+- **Explain it back:** why look for the earliest copy of a photo first?
+- **Recall questions:** What does `{{bbox}}` do? Name three clues in a Brussels street photo. How many matching features before "confirmed"?
 
 ---
 
-## Day 27: the photo story map, building
+## Day 19: when was this taken?
 
-**Brief:** finish the story map and publish it.
+> [!IMPORTANT]
+> **Big idea:** chronolocation is golden-hour planning in reverse: from the light in a photo, work out the time.
+> Back it up with a second, independent method.
 
-- [ ] All chapters written, with captions and credits
-- [ ] Photos resized, with location data stripped where your ethics policy says so
-- [ ] A short "How this was made" note at the end of the page: sources, tools, your name
-- [ ] Checked on a phone as well as a computer
-- [ ] Published with Netlify Drop; link saved in `portfolio/04-story-map/`
-- [ ] [Rubric](../reference/rubrics.md#piece-4-photo-story-map) scored, and the weakest criterion fixed
+**Why it matters:** "this photo is from today" is one of the most common false claims online.
 
-## Day 28: ship it
+### Learn (80 min)
 
-- [ ] **Portfolio page:** copy [exercises/portfolio-page/](../exercises/portfolio-page/), fill in your four pieces
-      (image, two sentences, tools, link), and publish it with Netlify Drop
-- [ ] **One line per piece for a CV or an application**, saying what you did with which tools, for example: "Mapped
-      Brussels' comic-strip murals per resident by statistical sector in QGIS, DuckDB and Python; published an
-      interactive map with a methods note"
-- [ ] Redo all four weekly self-quizzes cold; anything you miss goes on tomorrow's recall list
-- [ ] Optional: read [careers.md](../reference/careers.md) and write a 90-day plan in your journal
-- [ ] Final weekly review: show the portfolio page from start to finish
+- [ ] Bellingcat (bellingcat.com/resources): **Using the Sun and the Shadows for Geolocation** (2020), **Unsure When a
+      Video or Photo was Taken? How to Tell by Measuring the Length of Shadows** (2021) and **Chronolocation** (2023)
+- [ ] **SunCalc** (suncalc.org): sun direction and height for any place, date and time. If you use a sun-planning app
+      for shoots, it works the same way
+- [ ] Bellingcat's **Shadow Finder** tool (2024)
+- [ ] Time zones in metadata: Belgium is on UTC+1 in winter and UTC+2 in summer. Check whether your camera records the
+      offset (`exiftool -OffsetTimeOriginal photo.jpg`)
+
+### Worked example: your own shadow
+
+Photograph a lamppost and its shadow and note the exact time. Measure the street's bearing: draw a line along it in a
+scratch layer (EPSG:31370) and use `degrees(azimuth(start_point($geometry), end_point($geometry)))` in the Field Calculator.
+Estimate the shadow's direction against the street, and find the time in SunCalc when the sun is opposite it.
+
+<details>
+<summary>Check your answer</summary>
+
+- Within an hour of the real time is a good first result. Shadows move about 15° an hour around midday, slower near
+  sunrise and sunset.
+- If you're out by exactly an hour, check daylight saving time.
+
+</details>
+
+### Your turn: two methods for one photo
+
+**Goal:** for one outdoor photo (yours or a public one), a time window from shadows, checked against a second method.
+
+<details>
+<summary>Hints</summary>
+
+- Second methods: the weather that day (the Royal Meteorological Institute's open data at opendata.meteo.be, or
+  meteostat.net); dated details in the scene (posters, works, shop signs); dated aerial or street-level imagery.
+- **Practice puzzle:** measure the bearing of the Rue de la Loi / Wetstraat. With SunCalc, find the dates when the sun
+  rises or sets in line with it.
+
+</details>
+
+<details>
+<summary>Puzzle answer</summary>
+
+The street runs at about **109°** from west to east (289° the other way). The sun rises in line with it around
+**19 February** and **23 October**, and sets in line with it around **20 April** and **21 August**. Within a few days
+is a good answer. Buildings hide the real horizon, so you see the sun in the gap only once it's a few degrees up:
+about a week later in spring, and about a week earlier in late summer and autumn.
+
+</details>
+
+### Common mistake
+
+> [!WARNING]
+> Trusting the EXIF time. Camera clocks are often wrong, many cameras ignore daylight saving, and metadata is easy to edit.
+
+### Before you stop (20 min)
+
+- **Recipe book:** street bearing with `azimuth()`; SunCalc workflow; weather lookup.
+- **Explain it back:** how is chronolocation like planning a golden-hour shoot?
+- **Recall questions:** How fast do shadows turn around midday? What's Belgium's UTC offset in summer? Name two independent ways to check a time.
+
+---
+
+## Day 20: making your own data
+
+> [!IMPORTANT]
+> **Big idea:** when the data you need doesn't exist, you make it: trace it from a map or an image, or record it on
+> the spot. A form with fixed choices keeps it consistent, so you can count it later.
+
+**Why it matters:** newsrooms and public bodies make their own data all the time: lost green spaces, empty shopfronts,
+damaged buildings. A dataset you made yourself, with a clear method, is often the story.
+
+### Learn (80 min)
+
+- [ ] Course: **4 Data Editing** (4.1 Attribute Forms and 4.2 Digitizing Polygons)
+- [ ] QGIS User Manual: **snapping** (search "snapping and digitizing options"): why neighbouring shapes should share edges
+
+### Worked example: Bengaluru's lost lakes
+
+Follow 4.1 and 4.2: open `Digitizing.qgz`, make the `banglore_lakes` layer with a `status` drop-down (Value Map:
+1 Healthy, 2 Partially Lost, 3 Lost) that can't be left empty, then trace every lake on the 1924 map.
+
+<details>
+<summary>Check your answer</summary>
+
+- **24** lakes, and the form won't save a lake without a status.
+- The course's own version (`solutions/banglore_lakes_final.gpkg`) marks **3** healthy, **5** partially lost and
+  **16** lost: two-thirds of the lakes on the 1924 map are gone. Your outlines and some status calls will differ a
+  little; the count shouldn't.
+- Open the solution next to yours and compare a few outlines. Where they differ, which follows the scan more closely?
+
+</details>
+
+### Your turn: two layers of your own
+
+**Goal 1:** in your Day 16 place, trace at least five things that changed between the two orthophoto years, as
+polygons with a `change` drop-down (for example demolished, new, rebuilt). Add the layer to your before/after if it
+helps the reader.
+
+**Goal 2:** the layer you'll take into the field on Monday: a GeoPackage point layer `field_points` with a `category`
+drop-down (your own categories), a `note`, a `photo` (*Attachment* widget) and a `date` that fills itself in.
+
+<details>
+<summary>Hints</summary>
+
+- Turn on snapping (*Snapping Toolbar*) before tracing shapes that touch, so they share edges with no gaps.
+- A date that fills itself in: in *Attributes Form*, select the field, and under *Defaults* set the default value to `now()`.
+- Make the drop-downs required (*Constraints → Not null*, enforced), as the course does, so nothing gets saved half-filled.
+
+</details>
+
+### Common mistake
+
+> [!WARNING]
+> Typing categories freehand ("Mural", "mural", "murals"). Every spelling becomes its own category when you count.
+> Use a drop-down.
+
+### Before you stop (20 min)
+
+- **Recipe book:** new GeoPackage layer; Value Map; Not null; snapping; default values.
+- **Explain it back:** why does a drop-down make your data more trustworthy than free text?
+- **Recall questions:** What does snapping prevent? Where do you set a field's default value? What share of the 1924 lakes are lost?
+
+---
+
+## Friday: weekly review (30 min)
+
+Show piece 3, the before/after, to your reviewer and go through its rubric together, using the agenda in
+[rubrics.md](../reference/rubrics.md#weekly-review-30-minutes). Do the self-quiz first, in your journal.
 
 ---
 
 ## Week 4 self-quiz
 
-1. How do you read a GeoPackage in DuckDB, and what's the geometry column called?
-2. Why `LEFT JOIN` and `count(p.geom)` when counting points per sector?
-3. What does `always_xy := true` do in `ST_Transform`?
-4. What does `gpd.sjoin(points, sectors, predicate="within")` return?
-5. Where does QGIS show the Python for a tool you've run?
-6. Why must GeoJSON for a web map be in EPSG:4326?
-7. Why serve a web map with `python -m http.server` instead of double-clicking it?
-8. What should you check before uploading photos to a public web page?
+1. Why must a before/after use the same scale?
+2. What's the difference between geolocation and chronolocation?
+3. How many matching features do you need before calling a location confirmed?
+4. What does `{{bbox}}` do in Overpass Turbo?
+5. Name two independent ways to check when a photo was taken.
+6. What's Belgium's UTC offset in winter and in summer?
+7. What does a Value Map widget do, and why make a field Not null?
+8. What does snapping prevent when you trace shapes that touch?
 
 <details>
 <summary>Show answers</summary>
 
-1. `SELECT * FROM ST_Read('file.gpkg')`. The geometry column is `geom`.
-2. `LEFT JOIN` keeps sectors with no points; `count(p.geom)` counts only matched points, so those sectors get 0
-   (`count(*)` would give them 1).
-3. EPSG:4326's official axis order is latitude first, but most data stores longitude first (x, y). `always_xy` tells
-   DuckDB to treat the first number as x.
-4. The points, each with the attributes of the sector it falls in. Points outside every sector are dropped.
-5. *Processing → History*, or *Advanced → Copy as Python Command* in a tool's dialog.
-6. Web mapping libraries expect longitude and latitude, the way GeoJSON is defined.
-7. Browsers block pages opened from disk from loading other local files (like your GeoJSON); a local web server avoids that.
-8. Location data (strip it where it could harm someone, including you), people's consent, image size, and credits.
+1. Readers compare sizes and distances between the two images; a scale change looks like a real change.
+2. Geolocation works out where; chronolocation works out when.
+3. At least three independent features that line up the same way from where the camera stood.
+4. It stands for the area on screen, so the query searches only what you're looking at.
+5. Any two of: shadows with SunCalc; weather records; dated details in the scene; dated aerial or street-level imagery.
+6. UTC+1 in winter, UTC+2 in summer.
+7. It gives the field a drop-down of fixed choices. Not null makes the form refuse to save until it's filled in, so
+   every feature can be counted.
+8. Gaps and overlaps (slivers) along edges that should be shared.
 
 </details>

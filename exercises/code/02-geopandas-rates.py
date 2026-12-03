@@ -1,9 +1,9 @@
-"""Week 4, Day 24: redo Day 10 (points per statistical sector) in Python with geopandas.
+"""Week 6, Day 26: redo Day 10 (points per statistical sector) in Python with geopandas.
 
-Run from the repo folder, in the course environment from Day 23
+Run from the repo folder, in the course environment from Day 25
 (on Windows, in the Miniforge Prompt app):
 
-    python exercises/week-4/02-geopandas-rates.py
+    python exercises/code/02-geopandas-rates.py
 
 The setup is done. Write each TODO yourself, run the script after every one, and print
 what you made before moving on. Docs: geopandas.org → User Guide.
@@ -13,7 +13,7 @@ import geopandas as gpd
 
 SECTORS = "data/processed/sectors_pop.gpkg"
 POINTS = "data/processed/points.gpkg"
-OUT = "work/week-4/rates_python.gpkg"
+OUT = "work/week-6/rates_python.gpkg"
 
 sectors = gpd.read_file(SECTORS)
 points = gpd.read_file(POINTS)
@@ -38,7 +38,7 @@ print(len(sectors), "sectors,", len(points), "points")
 # TODO 5. Put the counts back on the sectors.
 #   Hint: sectors.merge(counts, on="<code column>", how="left"), then fill missing counts with 0
 #   (.fillna(0).astype(int), so the counts stay whole numbers).
-#   Why how="left"? (The same reason as LEFT JOIN on Day 22.)
+#   Why how="left"? (The same reason as LEFT JOIN on Day 24.)
 
 
 # TODO 6. Points per 1,000 residents, missing (NaN) where a sector has fewer than 100 residents.
@@ -46,7 +46,7 @@ print(len(sectors), "sectors,", len(points), "points")
 
 
 # TODO 7. Print the 10 sectors with the highest rate, with their counts and populations.
-#   Compare with QGIS (Day 10) and SQL (Day 22). Do all three agree?
+#   Compare with QGIS (Day 10) and SQL (Day 24). Do all three agree?
 
 
 # TODO 8. Save to OUT (sectors.to_file(OUT, driver="GPKG")) and make a quick map:

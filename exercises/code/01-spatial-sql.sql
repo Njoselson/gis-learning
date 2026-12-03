@@ -1,7 +1,7 @@
--- Week 4, Day 22: redo Day 10 (points per statistical sector) in SQL.
+-- Week 5, Day 24: redo Day 10 (points per statistical sector) in SQL.
 --
 -- From the repo folder, start DuckDB with a database file:
---     duckdb work/week-4/week4.duckdb
+--     duckdb work/week-5/week5.duckdb
 -- Then type each step in yourself, one at a time, and read every result.
 -- Docs: duckdb.org/docs → Extensions → Spatial (overview and function list)
 --
@@ -49,7 +49,7 @@ SELECT count(*) FROM points;
 
 
 -- TODO 7. Export the result so QGIS or Datawrapper can use it. Pattern:
---   COPY (SELECT ...) TO 'work/week-4/rates_sql.gpkg' WITH (FORMAT GDAL, DRIVER 'GPKG');
+--   COPY (SELECT ...) TO 'work/week-5/rates_sql.gpkg' WITH (FORMAT GDAL, DRIVER 'GPKG');
 
 
 -- For later: to reproject from latitude/longitude into Belgian Lambert 72, use

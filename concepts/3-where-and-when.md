@@ -1,6 +1,6 @@
 # Big idea 3: where and when need evidence
 
-**Week 3** · used again on Days 26 and 27
+**Weeks 3 to 5** · used again on Days 28 and 29
 
 > [!IMPORTANT]
 > A location or a time is a claim, like a caption. Before you publish it, find at least two independent pieces of

@@ -16,6 +16,7 @@ one of the best ways to learn it.
 | **Clip** | Cut a layer to the shape of another | Cropping |
 | **Control point (GCP)** | A spot you can identify on both a scanned map and a real map, used to line them up | |
 | **Coordinate reference system (CRS)** | What a layer's numbers mean: degrees on the globe, or metres on a projection | The lens and sensor that turned the scene into pixels |
+| **Digitizing** | Drawing features by hand, usually by tracing a map or an image | Tracing over a print |
 | **Dissolve** | Merge features that share a value into one | |
 | **EPSG code** | A number that names a CRS exactly (4326, 31370, …) | |
 | **EXIF** | Metadata the camera writes into a photo: time, settings, sometimes location and direction | |
@@ -44,10 +45,12 @@ one of the best ways to learn it.
 | **Raster** | Data stored as a grid of pixels: images, elevation, population grids | A photo |
 | **Reprojecting** | Recalculating coordinates into a different CRS | Re-rendering a scene through a different lens |
 | **Sentinel-2** | Free European satellite imagery: 10 m pixels, every few days, since 2015 | |
+| **Snapping** | Making a new point jump onto a nearby existing one, so shapes that touch share their edges exactly | |
 | **Spatial join** | Attaching data by location instead of by code ("which sector is this point in?") | |
 | **SQL** | A language for asking questions of tables. DuckDB runs it on your map files | |
 | **Symbology** | How a layer is drawn: colours, sizes, line styles | Grading and styling |
 | **Tiles** | Small square images or data packets that web maps load as you pan and zoom | |
+| **Value Map** | A drop-down in a QGIS form: you pick from fixed values instead of typing | A preset in a camera menu |
 | **Vector** | Data stored as points, lines and polygons with attributes | |
 | **View cone** | A wedge from a photo's position, in its compass direction, as wide as its field of view | What the lens could see, drawn on a map |
 | **Web Mercator (EPSG:3857)** | The projection of most web maps. Inflates areas away from the equator (about 2.5× in Brussels) | |

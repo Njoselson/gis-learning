@@ -44,9 +44,9 @@ and an understanding of coordinate systems, all covered in this plan.
 - **OpenStreetMap Belgium**: the local mapping community. Mapping your own neighbourhood is good practice and makes useful public data.
 - Online: gis.stackexchange.com, r/QGIS, r/gis.
 
-## After the four weeks
+## After the six weeks
 
-Pick one 90-day track and write the plan in your journal on Day 28.
+Pick one 90-day track and write the plan in your journal on Day 30.
 
 ### A. Visual and data journalism
 
@@ -64,7 +64,7 @@ Pick one 90-day track and write the plan in your journal on Day 28.
 ### C. Satellite imagery
 
 - Spatial Thoughts **End-to-End Google Earth Engine** (free materials; Earth Engine is free for non-commercial use after registration)
-- Rebuild your Week 3 piece with a longer time series
+- Rebuild your before/after piece with a longer time series
 
 **Free courses for any track:** *Automating GIS Processes* (University of Helsinki, free online), *Geocomputation with
 Python* (free online book, py.geocompx.org), and the rest of the Spatial Thoughts catalogue.

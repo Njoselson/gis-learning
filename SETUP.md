@@ -11,7 +11,7 @@ Mac and Windows.
 
 ## 1. QGIS (30 min)
 
-The main tool for all four weeks.
+The main tool for all six weeks.
 
 | | Mac | Windows |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Check: open QGIS, *Help → About*, and note the version in `journal/day-00.md`.
 **Language:** QGIS follows your computer's language. This plan and the course use the English menus, so if QGIS opens
 in French or Dutch, switch it: *Settings → Options → General*, tick *Override system locale*, choose English for the
 interface and for the locale, and restart QGIS. The English locale also shows decimals with dots, which web maps need
-in Week 4.
+in Week 6.
 
 ## 2. Course data (20 min)
 
@@ -83,15 +83,15 @@ You can do these now or when you reach them.
 
 | When | What | Mac | Windows |
 | --- | --- | --- | --- |
-| Week 2 | **Datawrapper** account (free) | datawrapper.de | Same |
+| Week 3 | **Datawrapper** account (free) | datawrapper.de | Same |
 | Week 2 | **LibreOffice** (free), for cleaning tables | libreoffice.org | Same |
 | Week 3 | **Copernicus Data Space** account (free), for satellite images | dataspace.copernicus.eu | Same |
-| Week 3 | **Google Earth Pro** (free desktop app) | google.com/earth/versions/ | Same |
-| Week 3 | **QField** (phone app, free) | On your phone: App Store (iPhone) or Play Store (Android) | Same |
-| Week 3 | **QFieldCloud** account (free Community plan, optional): the easiest way to move a project to your phone and back | app.qfield.cloud | Same |
-| Week 4 | **DuckDB** command-line tool | `brew install duckdb` if you use Homebrew; otherwise the download on duckdb.org | `winget install DuckDB.cli` in Command Prompt, or the download on duckdb.org |
-| Week 4 | **Miniforge** (free Python distribution) + JupyterLab | Installer from github.com/conda-forge/miniforge (Apple Silicon or Intel) | Installer from the same page; afterwards use the "Miniforge Prompt" app |
-| Week 4 | **Netlify** account (free), for publishing pages | app.netlify.com/drop | Same |
+| Week 4 | **Google Earth Pro** (free desktop app) | google.com/earth/versions/ | Same |
+| Week 5 | **QField** (phone app, free) | On your phone: App Store (iPhone) or Play Store (Android) | Same |
+| Week 5 | **QFieldCloud** account (free Community plan, optional): the easiest way to move a project to your phone and back | app.qfield.cloud | Same |
+| Week 5 | **DuckDB** command-line tool | `brew install duckdb` if you use Homebrew; otherwise the download on duckdb.org | `winget install DuckDB.cli` in Command Prompt, or the download on duckdb.org |
+| Week 5 | **Miniforge** (free Python distribution) + JupyterLab | Installer from github.com/conda-forge/miniforge (Apple Silicon or Intel) | Installer from the same page; afterwards use the "Miniforge Prompt" app |
+| Week 6 | **Netlify** account (free), for publishing pages | app.netlify.com/drop | Same |
 | Any time | **Anki** (free flashcards, optional) | apps.ankiweb.net | Same |
 
 ## 6. Keep it AI-free (5 min)
@@ -101,7 +101,7 @@ Some free tools now come with AI assistants switched on:
 - **VS Code** (if you use it): turn off Copilot and chat in Settings (search "copilot" and "chat").
 - **Google Colab** (if you use it): turn off the AI features in its settings.
 - **JupyterLab** has no assistant unless you install one.
-- The Python course in Week 4 has a section called "Using AI-Coding Assistance". Skip it.
+- The Python course in Week 5 has a section called "Using AI-Coding Assistance". Skip it.
 
 ## Day 0 checklist
 

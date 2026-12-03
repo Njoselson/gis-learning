@@ -1,13 +1,14 @@
-# Week 1: every flat map distorts something
+# Week 1: maps and coordinates
 
 **Big idea:** [every flat map distorts something](../concepts/1-every-map-distorts.md). Read it on Day 2.
 
-**By Sunday you can:** load and style data in QGIS, choose a coordinate system on purpose, lay out a map ready to
-print, and turn a folder of your photos into a map showing where you stood and what each lens could see.
+**By Friday you can:** load and style data in QGIS, choose a coordinate system on purpose, lay out a map ready to
+print, and turn a folder of your photos into a map layer.
 
-**Portfolio piece:** a photo-walk map of a Brussels neighbourhood, with a view cone for each shot.
+**Portfolio piece:** a photo-walk map of a Brussels neighbourhood, with a view cone for each shot. You make its parts
+this week (the base map on Day 3, the layout on Day 4, the photo layer on Day 5) and finish it on Day 7.
 
-**How much help this week:** full step-by-step instructions. Follow them closely; next week leaves gaps.
+**How much help this week:** full step-by-step instructions. Follow them closely; next week starts leaving gaps.
 
 Course: [Introduction to QGIS](https://courses.spatialthoughts.com/introduction-to-qgis.html) (Spatial Thoughts, free),
 data in `data/raw/introduction_to_qgis/`.
@@ -56,7 +57,7 @@ and each feature has data you can query.
 3. Open the attribute table and find the municipality code field, `cd_munty_refnis`. Brussels' 19 municipalities have
    codes **21001 to 21019**. Filter the layer to them (*right-click → Filter*): `"cd_munty_refnis" LIKE '21%'`. Then
    save the filtered layer as `data/processed/brussels_sectors.gpkg` (*right-click → Export → Save Features As*): a
-   small file you'll use for the rest of the month instead of the whole country.
+   small file you'll use for the rest of the course instead of the whole country.
 4. *Vector geometry → Dissolve*, dissolving on `cd_munty_refnis`, to turn the sectors into municipalities.
    Save as `data/processed/brussels_municipalities.gpkg`.
 5. Pick the neighbourhood you'll photograph this week. Write it in your journal.
@@ -180,7 +181,7 @@ CRS set to **Equal Earth (EPSG:8857)**.
 
 ### Your turn: your neighbourhood's base map
 
-1. Install the **QuickOSM** plugin (*Plugins → Manage and Install Plugins*).
+1. Install the **QuickOSM** plugin (*Plugins → Manage and Install Plugins*), if the course setup didn't already.
 2. With QuickOSM, download for your neighbourhood (choose *Canvas extent* after zooming to it): buildings
    (key `building`), parks (key `leisure`, value `park`) and streets (key `highway`).
 3. Reproject all three to **EPSG:31370** and save them as GeoPackages in `data/processed/`.
@@ -261,16 +262,17 @@ Does the scale bar say metres? Is the OpenStreetMap credit there? (It's a licenc
 - **Recipe book:** inset map with overview frame; export settings.
 - **Explain it back:** what does an inset map tell a reader that the main map can't?
 - **Recall questions:** What must every published map include? Why 300 dpi? What credit does OpenStreetMap require?
-- **For tomorrow:** Day 5 starts from 20–40 photos of your neighbourhood taken with location on. If there's light
-  left, do the photo walk today (60 minutes); otherwise do it at midday tomorrow, before you start.
+- **For tomorrow:** Day 5 starts from 20–40 photos of your neighbourhood taken with location on, ideally with a mix
+  of focal lengths. If there's light left, do the photo walk today (60 minutes); otherwise do it at midday tomorrow,
+  before you start.
 
 ---
 
-## Day 5: your photos on the map, with view cones
+## Day 5: your photos on the map
 
 > [!IMPORTANT]
 > **Big idea:** a photo's metadata is spatial data. Position, compass direction and focal length together describe
-> a wedge of the world: what the camera could see.
+> a wedge of the world: what the camera could see. Today the metadata becomes a layer; on Monday you draw the wedges.
 
 **Why it matters:** this is where your photography and GIS meet. The same wedge is used to plan shots, to show readers
 what a photographer saw, and to check whether a photo could have been taken where someone claims.
@@ -278,7 +280,7 @@ what a photographer saw, and to check whether a photo could have been taken wher
 ### Learn (80 min)
 
 - [ ] Read the photo metadata section of [verification-checklist.md](../reference/verification-checklist.md)
-- [ ] QGIS User Manual: **Import geotagged photos** and **Create wedge buffers** (search the Processing Toolbox; each tool has a help panel)
+- [ ] QGIS User Manual: **Import geotagged photos** (search the Processing Toolbox; each tool has a help panel)
 - [ ] Field of view from focal length: horizontal angle = 2 × atan(36 / (2 × the 35 mm-equivalent focal length)).
       Work it out for a lens you own.
 
@@ -301,10 +303,9 @@ For a portrait-orientation shot, use 24 instead of 36 in the formula: the frame 
 
 </details>
 
-### Your turn: your photo walk
+### Your turn: your photo walk as a layer
 
-1. **Your photos:** the 20–40 photos from your walk (Day 4), taken with location on, ideally with a mix of focal
-   lengths. Copy the original files to `data/raw/photos/`.
+1. **Your photos:** the 20–40 photos from your walk, taken with location on. Copy the original files to `data/raw/photos/`.
 2. *Processing Toolbox → Vector creation → **Import geotagged photos***: save as `data/processed/photos.gpkg`.
    Note how many photos were skipped for having no location data. The new layer already has the compass direction
    (`direction`) and time (`timestamp`) of each photo.
@@ -319,31 +320,25 @@ For a portrait-orientation shot, use 24 instead of 36 in the formula: the frame 
    layer on file name (*Layer Properties → Joins*: `filename` = `FileName`). You've just done your first table join,
    which Week 2 covers properly. QGIS puts the table's name in front of every field it joins, so the focal length
    arrives as `photos_exif_FocalLengthIn35mmFormat`. (The join dialog's *Custom field name prefix* changes this.)
-5. Reproject the photos to EPSG:31370 (wedge sizes are in metres).
-6. Add a decimal field `fov` = `2 * degrees(atan(36 / (2 * "photos_exif_FocalLengthIn35mmFormat")))`.
-7. *Vector geometry → **Create wedge buffers***: azimuth from the `direction` field, width from `fov`, outer radius 40 m.
-   Use the data-defined override button next to each setting to pick the field.
-8. Style the wedges semi-transparent. To see each photo, open the attribute table of the layer the import tool made
-   (step 2) and switch to form view (button at the bottom right): the tool sets the `photo` field up to show the
-   picture. On other layers, set it yourself: the `photo` field's widget to *Attachment*, with the integrated viewer
-   set to *Image* (*Layer Properties → Attributes Form*).
+5. Save the project. The join is kept in the project file, so Monday starts from here.
 
 <details>
 <summary>Check your answer</summary>
 
-- Each wedge points the way you faced: check one against what's in the photo.
-- Wide shots make wide wedges and telephoto shots narrow ones, roughly matching the table above.
-- No direction recorded? The `direction` field is empty and there's no wedge. Phones usually record direction; many
-  cameras don't. Note which of your devices do.
-- `FocalLengthIn35mmFormat` empty or 0? Some cameras don't write it. Multiply the real focal length by your sensor's
-  crop factor instead (1.5 for most APS-C, 1.6 for Canon APS-C, 2 for Micro Four Thirds).
+- Every photo with location data is a point, roughly where you stood on the OpenStreetMap background. The tool's log
+  says how many it skipped.
+- In the attribute table, `direction` has a compass bearing for photos taken on a phone (many cameras leave it
+  empty), and after the join every row has a `photos_exif_FocalLengthIn35mmFormat` value.
+- Focal length empty or 0? Some cameras don't write it. Multiply the real focal length by your sensor's crop factor
+  instead (1.5 for most APS-C, 1.6 for Canon APS-C, 2 for Micro Four Thirds).
 
 </details>
 
 ### Common mistake
 
 > [!WARNING]
-> Drawing wedges in EPSG:4326, where 40 means 40 degrees, so each wedge spans a continent. Reproject to metres first (Day 2).
+> Moving photos to the computer through a messaging app. Most apps strip the location, and the import tool then skips
+> those photos. Copy the originals (cable, AirDrop, or "Export Unmodified Original").
 
 **Stretch:** camera without GPS? Record a GPX track on your phone during the walk, then add locations to the photos by
 matching timestamps. darktable (free, Mac and Windows) can apply a GPX file in its map view, and Lightroom Classic's
@@ -351,27 +346,17 @@ Map module can too. Check that the camera clock and time zone are right first.
 
 ### Before you stop (20 min)
 
-- **Recipe book:** Import geotagged photos; ExifTool CSV; table join and its field prefix; wedge buffers with data-defined values.
-- **Explain it back:** how does a focal length become an angle on a map?
-- **Recall questions:** Which metadata fields make a view cone? Why reproject before making wedges? What's the field of view of a 50 mm lens?
+- **Recipe book:** Import geotagged photos; ExifTool CSV; table join and its field prefix.
+- **Explain it back:** which parts of a photo's metadata make it spatial data?
+- **Recall questions:** Which piece of metadata does the import tool not read? What does QGIS put in front of a joined field's name? What's the field of view of a 50 mm lens?
 
 ---
 
-## Day 6: build day, portfolio piece 1
+## Friday: weekly review (30 min)
 
-**Brief:** a printed photo-walk map of your neighbourhood showing where each photo was taken and what it could see.
-
-- [ ] A3 layout: base map (Day 3), photo points and view cones, 4–6 photos placed around the map with lines to their points (picture items in the layout)
-- [ ] Title, legend for the cones, scale bar, north arrow, credits ("Data © OpenStreetMap contributors", your name, date)
-- [ ] PDF and 300 dpi PNG in `portfolio/01-photo-walk/`
-- [ ] A 150-word write-up (template in [portfolio/README.md](../portfolio/README.md))
-- [ ] Score it with the [rubric](../reference/rubrics.md#piece-1-photo-walk-map) and fix the weakest criterion
-- [ ] Week 1 self-quiz (below), in your journal before looking at the answers
-- [ ] **Weekly review:** 30 minutes with your reviewer (agenda in [rubrics.md](../reference/rubrics.md#weekly-review-30-minutes))
-
-## Day 7: buffer
-
-Rest, or catch up on anything unchecked. Optional: read [big idea 2](../concepts/2-counts-vs-rates.md) to get ahead.
+There's no finished piece yet, so show your reviewer the Day 4 layout and your photo layer, and use the agenda in
+[rubrics.md](../reference/rubrics.md#weekly-review-30-minutes): what they think the map shows, one thing to fix, one
+thing to keep doing, and next week's riskiest part. Do the self-quiz first, in your journal.
 
 ---
 
@@ -381,10 +366,10 @@ Rest, or catch up on anything unchecked. Optional: read [big idea 2](../concepts
 2. Why does a buffer of `500` on an EPSG:4326 layer cover the world?
 3. Which EPSG codes are Belgium's two Lambert systems, and what are their units?
 4. What's the difference between *Assign projection* and *Reproject layer*?
-5. Which metadata fields do you need to draw a view cone?
-6. What's the horizontal field of view of a 35 mm lens (35 mm-equivalent)?
-7. What credit must appear on a map that uses OpenStreetMap data?
-8. List the elements a published map should have.
+5. What credit must appear on a map that uses OpenStreetMap data?
+6. List the elements a published map should have.
+7. What does *Import geotagged photos* read from each photo, and what does it miss that a view cone needs?
+8. What's the horizontal field of view of a 35 mm lens (35 mm-equivalent)?
 
 <details>
 <summary>Show answers</summary>
@@ -395,10 +380,11 @@ Rest, or catch up on anything unchecked. Optional: read [big idea 2](../concepts
 3. EPSG:31370 (Belgian Lambert 72) and EPSG:3812 (Belgian Lambert 2008), both in metres.
 4. *Assign projection* only changes the label; the coordinates stay the same. *Reproject layer* recalculates the
    coordinates into a new system.
-5. Position (GPS latitude and longitude), compass direction (`GPSImgDirection`) and focal length (ideally `FocalLengthIn35mmFormat`).
-6. About 54°: 2 × atan(36 / 70).
-7. "© OpenStreetMap contributors".
-8. Title, legend (if anything needs explaining), scale, north arrow (when north isn't obvious), data sources and credits,
+5. "© OpenStreetMap contributors".
+6. Title, legend (if anything needs explaining), scale, north arrow (when north isn't obvious), data sources and credits,
    date, author, and an inset or locator map when readers may not know the place.
+7. The position (as the point), the compass direction (`direction`), the altitude and the time (`timestamp`). It misses
+   the focal length, which is why you used ExifTool.
+8. About 54°: 2 × atan(36 / 70).
 
 </details>

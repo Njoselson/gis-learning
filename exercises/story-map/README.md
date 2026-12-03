@@ -1,7 +1,7 @@
 # Photo story map template
 
 A scrolling web page for a photo essay: each photo is a chapter, and as the reader scrolls, the map flies to where the
-photo was taken. This is your Week 4 portfolio piece (Days 26 and 27).
+photo was taken. This is your Week 6 portfolio piece (Days 28 and 29).
 
 You only edit **`story.js`** (the words, photos and map positions) and put photos in **`images/`**. The page itself,
 `index.html`, builds everything from those.
@@ -16,7 +16,7 @@ You need an internet connection: the map tiles and the map library load from the
 
 1. **Plan on paper first:** 6–10 photos, in order. For each: where, one or two sentences, and what the map should show.
 2. **Prepare the photos:** export JPEGs about 1,600 pixels wide, named in order (`01.jpg`, `02.jpg`, …), into `images/`.
-   Strip location data from any photo where your ethics policy says so (Week 3, Day 19): the map will show the
+   Strip location data from any photo where your ethics policy says so (Day 22): the map will show the
    location you choose, so the file doesn't need to carry it.
 3. **Edit `story.js`:** title, subtitle and byline at the top, then one `{ ... },` block per chapter. Copy any chapter
    block, comma included, and paste it where you want the new chapter. Save and reload the page after every chapter,

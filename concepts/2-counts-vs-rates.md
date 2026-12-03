@@ -1,6 +1,6 @@
 # Big idea 2: counts mislead; rates compare
 
-**Week 2** · used again on Days 15, 22 and 24
+**Weeks 2 and 3** · used again on Days 14, 24 and 26
 
 > [!IMPORTANT]
 > A map of raw counts mostly shows where people (or buildings) are. To compare places fairly, divide by the right

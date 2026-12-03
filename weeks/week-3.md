@@ -1,19 +1,163 @@
-# Week 3: where and when need evidence
+# Week 3: fair maps, then images
 
-**Big idea:** [where and when need evidence](../concepts/3-where-and-when.md). Read it on Day 15.
+**Big ideas:** finish [counts mislead; rates compare](../concepts/2-counts-vs-rates.md), then start
+[where and when need evidence](../concepts/3-where-and-when.md). Read its part 1 on Day 14.
 
-**By Sunday you can:** find and use free satellite and aerial images, show change over time, line up a historical map
-with today's streets, work out where a photo was taken and when, collect geotagged notes in the field, and decide when
-a location shouldn't be published.
+**By Friday you can:** choose classes and colours that don't mislead, work out how many people live near something,
+finish a data map with a methods note, measure greenery from satellite images, and line up an old map with today's streets.
 
-**Portfolio piece:** a before/after piece about a Brussels place that changed, *or* a verification case file for one image.
+**Portfolio piece:** a data map of Brussels about something you can photograph (your Day 9 subject), with a methods note (Day 13).
 
-**How much help this week:** goals and hints. Each "your turn" says what to achieve; the hints are folded away. Try
-for 20 minutes before opening them.
+**How much help this week:** Days 11–13 leave gaps for you to fill from your notes. Days 14 and 15 give a goal and
+folded-away hints: try for 20 minutes before opening them.
 
 ---
 
-## Day 15: a satellite image is a photo with more channels
+## Day 11: classes and colour
+
+> [!IMPORTANT]
+> **Big idea:** class breaks and colours are editorial choices. Look at the histogram, try more than one method, and
+> pick the one that's fairest to the data.
+
+**Why it matters:** the same numbers can look like a crisis or like nothing, depending on two dropdown menus.
+
+### Learn (80 min)
+
+- [ ] Course: **Concept: Data Normalization** and **2.2 Creating a Choropleth Map**
+- [ ] ColorBrewer (colorbrewer2.org): sequential vs diverging, and the colour-blind-safe filter
+- [ ] Datawrapper's guides (datawrapper.de/docs): the articles on choropleth maps
+
+### Worked example: New York density
+
+Follow 2.2: Graduated symbology on `Density`, YlOrBr colours, 6 classes, Quantile. Open the **Histogram** tab.
+Then **make the mistake on purpose**: switch to a rainbow ramp, then to Equal Interval. Screenshot all three.
+
+<details>
+<summary>Check your answer</summary>
+
+- The histogram is skewed: most neighbourhoods sit between about 15,000 and 70,000 people per square mile, with a long tail.
+- Equal Interval puts most neighbourhoods into the bottom classes and hides the variation; quantile spreads them out.
+- Extracting `"Density" > 100000` (the course's challenge) gives **10** neighbourhoods.
+- With the rainbow ramp, ask someone which colour is "highest". People usually can't say without the legend.
+
+</details>
+
+### Your turn: your Brussels rate map, three ways
+
+1. Map your rate three ways: quantile, equal interval and natural breaks, 5 classes, the same sequential palette.
+   Put all three side by side in one layout at the same scale.
+2. Write a paragraph: which would you publish, and what does each of the others exaggerate or hide?
+3. Show the guarded sectors (fewer than 100 residents) in grey, with a legend entry that says so.
+4. **Interactive version in Datawrapper:** export the sectors to GeoJSON in EPSG:4326, shrink the file at
+   mapshaper.org (*Simplify* to about 10%), upload it to a new Datawrapper choropleth as a custom basemap, then upload
+   a CSV of sector code, rate, count and population, and match on the code. Tooltips should show the rate *and* the count.
+
+<details>
+<summary>Check your answer</summary>
+
+- In the three-map comparison, quantile will make the most of small differences. If your data is very skewed (many
+  sectors with zero), natural breaks or manual round-number breaks are usually fairer.
+- If the Datawrapper map shows nothing, the GeoJSON probably isn't in EPSG:4326, or the codes don't match exactly
+  (Datawrapper lists the unmatched ones).
+
+</details>
+
+### Common mistake
+
+> [!WARNING]
+> Using a diverging palette (red to blue) for data with no meaningful middle. Diverging is for above and below
+> something, like the regional average.
+
+### Before you stop (20 min)
+
+- **Recipe book:** classification modes; the Histogram tab; Mapshaper simplify; Datawrapper custom basemap.
+- **Explain it back:** using levels and histogram equalization, explain quantile vs equal interval.
+- **Recall questions:** When does a quantile map mislead? Why sequential colours for a rate? Why put the count in the tooltip?
+
+---
+
+## Day 12: distance and population
+
+> [!IMPORTANT]
+> **Big idea:** "how many people live near X?" combines everything so far: a buffer in metres (Week 1), a population
+> layer, and a sum.
+
+**Why it matters:** questions about access (to transport, green space, services) are central to public-sector work
+and a lot of journalism.
+
+### Learn (80 min)
+
+- [ ] Course: **5.2 Reproject and Buffer**, **Concept: Gridded Population Datasets**, **5.3 Calculate Zonal Statistics**
+- [ ] WorldPop (worldpop.org): what a constrained 100 m population grid is
+
+### Worked example: Bengaluru's metro catchment
+
+Follow 5.2 and 5.3: reproject the stations to **EPSG:32643** (UTM zone 43N, metres), buffer 1 km with *Dissolve*,
+then Zonal Statistics (Sum) on the population grid. To match the answer exactly, use the course's station file,
+`solutions/railway_station_Bangalore.gpkg`, rather than a fresh download.
+
+<details>
+<summary>Check your answer</summary>
+
+- About **3.51 million** people live within 1 km of the course's 74 stations, out of about **11.78 million** in the
+  city: roughly **30%**.
+- With a fresh OpenStreetMap download you'll probably get more, because Bengaluru has opened stations since the course was written.
+
+</details>
+
+### Your turn: who lives near the Brussels metro?
+
+1. Download metro stations with QuickOSM (`station` = `subway`, region layer extent) and clip them to the region.
+   Compare the count with STIB's network map: are pre-metro (underground tram) stations included or not? Decide, and
+   write the decision down. (In OpenStreetMap, pre-metro stops are the ones with `tram` = `yes`.)
+2. Reproject to EPSG:31370 and buffer 500 m, dissolved. *Which setting stops the buffers overlapping?*
+3. Download WorldPop's population grid for Belgium from hub.worldpop.org: *Population Counts → Individual countries
+   2015–2030 (100 m resolution) R2025A*, Belgium, **2026**. The file is `bel_pop_2026_CN_100m_R2025A_v1.tif`, in
+   EPSG:4326. (R2025A is WorldPop's newest release, marked as an early version: say so in your methods note.)
+4. As the course does in 5.2, reproject your buffer and your region polygon to the grid's CRS (EPSG:4326). Then
+   Zonal Statistics (Sum) on each. What share of residents live within 500 m of a metro station?
+
+<details>
+<summary>Check your answer</summary>
+
+- About **70** stations, including about a dozen pre-metro stops (Anneessens, Lemonnier, Albert, Horta and others).
+  OpenStreetMap changes, so a few either way is fine.
+- WorldPop's total for the region is about **1.24 million**: close to Statbel's 1,255,834 but not equal, because
+  WorldPop is a model estimate, not a count. If yours is far off, check that you chose Sum, not Mean, and that both
+  layers are in the same CRS.
+- With the pre-metro stops, about **34%** of residents live within 500 m of a station; without them, about **29%**.
+  Your station decision moves the answer by 5 points: exactly the kind of choice that goes in a methods note.
+
+</details>
+
+### Common mistake
+
+> [!WARNING]
+> Buffering stations without *Dissolve*, then summing population for each buffer. Overlapping buffers count the
+> same people twice or more: done that way, the buffers "contain" about 58% of Brussels' residents instead of 34%.
+
+### Before you stop (20 min)
+
+- **Recipe book:** buffer with Dissolve; Zonal Statistics; WorldPop download.
+- **Explain it back:** why does dissolving the buffers change the answer?
+- **Recall questions:** What's a constrained population grid? Why 500 m and not 500? What decision did you make about pre-metro stations?
+
+---
+
+## Day 13: build day, portfolio piece 2
+
+**Brief:** a Brussels data map about your Day 9 subject, fair enough that a city planner or an editor would trust it.
+
+- [ ] Print layout: your rate map, grey guarded sectors explained in the legend, a title that states the finding, credits and date
+- [ ] Optional second panel: the metro catchment, or your ground-truth photos of a few of the points
+- [ ] The Datawrapper interactive version, linked from the write-up
+- [ ] **Methods note** (template in [map-checklist.md](../reference/map-checklist.md)): sources and download dates, steps, decisions (the 100-resident guard, the classes, the stations), limits (OpenStreetMap completeness from your ground truth, the people who couldn't be placed in a sector, small areas)
+- [ ] Map checklist run; [rubric](../reference/rubrics.md#piece-2-data-map) scored
+- [ ] Everything in `portfolio/02-data-map/`
+
+---
+
+## Day 14: a satellite image is a photo with more channels
 
 > [!IMPORTANT]
 > **Big idea:** satellite images are photos with extra bands, including infrared your camera can't see. Plants glow
@@ -62,7 +206,8 @@ cover to under 10%). Switch between true colour, false colour and NDVI.
 
 </details>
 
-**Interleave:** compare your greenery map with your Week 2 population map. Do the densest sectors have the least green?
+**Interleave:** compare your greenery map with your Day 8 population data (residents per km²). Do the most crowded
+sectors have the least green?
 
 ### Common mistake
 
@@ -77,22 +222,20 @@ cover to under 10%). Switch between true colour, false colour and NDVI.
 
 ---
 
-## Day 16: change over time, and old maps
+## Day 15: georeferencing an old map
 
 > [!IMPORTANT]
-> **Big idea:** a before/after is only fair if both images show the same area at the same scale, and each one's date
-> and source is stated.
+> **Big idea:** a scanned map becomes data when you pin it to the real world: pick spots you can find on both maps,
+> and let QGIS stretch the scan to fit. The errors tell you how well it fits.
 
-**Why it matters:** before/afters are some of the most-read pieces in visual journalism. Brussels has aerial photos
-going back to 1930.
+**Why it matters:** old maps and plans show what a place used to be. Lined up with today's streets, they show change
+that nobody photographed.
 
 ### Learn (80 min)
 
 - [ ] Course: **3 Georeferencing** (3.1 to 3.3)
-- [ ] **BruCiel** (bruciel.brussels): Brussels aerial photos from different years, side by side. Find the years available
-- [ ] Brussels' **orthophotos** (UrbIS): in the [Geobru catalogue](https://geobru-geonetwork.irisnet.be/geonetwork/srv/eng/catalog.search),
-      search "ortho". You'll find recent years and historical ones (1944, 1953, 1961, 1987 and more). Open one
-      record and find its WMS address and licence
+- [ ] Wikimedia Commons: search "plan of Brussels" (or "plan de Bruxelles") and look at plans from the 18th and 19th
+      centuries. Note which are public domain and sharp enough to read street corners
 
 ### Worked example: Bengaluru in 1924
 
@@ -107,283 +250,62 @@ Follow 3.2: georeference `Bangalore_1924.png` with at least 6 control points and
 
 </details>
 
-### Your turn: a Brussels place that changed
+### Your turn: a historical map of Brussels
 
-**Goal:** a before/after layout of one place, plus one historical map lined up with today's streets.
-
-Ideas: the North Quarter (Quartier Nord / Noordwijk) around the North Station, largely demolished and rebuilt from the
-late 1960s; the central boulevards, made a pedestrian zone from 2015; the canal zone; a park or a site you've photographed.
+**Goal:** one historical plan of Brussels lined up with today's streets, saved as a GeoTIFF in `data/processed/`.
 
 <details>
 <summary>Hints</summary>
 
-- Use BruCiel to find the years that show the change best. For the layout, use images you're allowed to publish:
-  orthophotos from the Geobru catalogue through their WMS (check each record's licence and credit the source), or
-  Sentinel-2 for large changes.
-- In the layout, put two map items side by side and set the same scale on both. Add a date and source to each.
-- For the historical map, Wikimedia Commons has public-domain plans of Brussels from the 18th and 19th centuries.
-  Use corners of streets and squares that still exist as control points, and keep at least 6.
+- Use corners of streets and squares that still exist as control points: the Grand-Place, the cathedral, junctions on
+  the boulevards, the Porte de Hal (the last of the old city gates). Keep at least 6, spread over the whole sheet.
+- Use OpenStreetMap as the reference layer and EPSG:31370 as the target CRS.
+- Delete the point with the biggest error, add another somewhere else, and watch the errors change.
 
 </details>
 
 ### Common mistake
 
 > [!WARNING]
-> Different scales in the before and after. Readers compare sizes, so a building that "grew" may just be zoomed in.
+> Bunching the control points in the middle of the map. The edges then warp freely. Spread them out, corners included.
 
 ### Before you stop (20 min)
 
-- **Recipe book:** Georeferencer steps; adding a WMS; matching scale in two layout maps.
+- **Recipe book:** Georeferencer steps; transformation types; reading the residuals.
 - **Explain it back:** what's a control point, and what does its error tell you?
-- **Recall questions:** How many control points for a second-order polynomial? Why state the date of each image? Where do Brussels' yearly orthophotos come from?
+- **Recall questions:** How many control points for a second-order polynomial? Why spread them out? What's a residual?
 
 ---
 
-## Day 17: where was this taken?
+## Friday: weekly review (30 min)
 
-> [!IMPORTANT]
-> **Big idea:** geolocation is a method, not a hunch: provenance, clues, candidates, then a match on at least three
-> independent features.
-
-**Why it matters:** newsrooms and investigators verify photos and videos this way every day, and photographers are
-good at it because they read images closely.
-
-### Learn (80 min)
-
-- [ ] [verification-checklist.md](../reference/verification-checklist.md), the geolocation section
-- [ ] Bellingcat's guides (bellingcat.com/resources) and GIJN's (gijn.org) on geolocation
-- [ ] Tools: reverse image search (Google Lens, TinEye) for a photo's earliest copy; **Overpass Turbo**
-      (overpass-turbo.eu) and Bellingcat's **OpenStreetMap Search** (osm-search.bellingcat.com) to find places where
-      certain things are close together; **Mapillary** and Google Street View to confirm
-
-### Worked example: the Overpass search
-
-In Overpass Turbo, zoom the map to central Brussels, type this out and run it. It finds bakeries within 50 m of a pharmacy:
-
-```text
-[out:json][timeout:60];
-nwr["amenity"="pharmacy"]({{bbox}})->.pharmacies;
-nwr["shop"="bakery"](around.pharmacies:50);
-out center;
-```
-
-Then change it: a different pair of features, a different distance.
-
-<details>
-<summary>Check your answer</summary>
-
-- `{{bbox}}` means "the area on screen", so zooming out finds more. If you get nothing, zoom out or increase 50.
-- This is how a clue like "a bakery next to a pharmacy" becomes a shortlist of street corners to check in Street View.
-
-</details>
-
-### Your turn: five known-answer photos
-
-**Goal:** geolocate five photos whose answer you can check, and record your confidence before checking.
-
-<details>
-<summary>Hints</summary>
-
-- Swap 5 photos with a friend, with location data stripped (`exiftool -gps:all= photo.jpg`; see Day 19). Or ask
-  someone to send you 5 photos from places you don't know.
-- Brussels clues: street signs in both French and Dutch mean you're in the Brussels region; STIB stop signs; Belgian
-  number plates (red characters on white).
-- Write your answer, your confidence (confirmed, likely, possible) and the clues you used *before* checking.
-
-</details>
-
-### Common mistake
-
-> [!WARNING]
-> Confirming on one matching feature. Lots of corners have a bakery. Match three independent things.
-
-### Before you stop (20 min)
-
-- **Recipe book:** the Overpass `around` query; your geolocation steps in order.
-- **Explain it back:** why look for the earliest copy of a photo first?
-- **Recall questions:** What does `{{bbox}}` do? Name three clues in a Brussels street photo. How many matching features before "confirmed"?
-
----
-
-## Day 18: when was this taken?
-
-> [!IMPORTANT]
-> **Big idea:** chronolocation is golden-hour planning in reverse: from the light in a photo, work out the time.
-> Back it up with a second, independent method.
-
-**Why it matters:** "this photo is from today" is one of the most common false claims online.
-
-### Learn (80 min)
-
-- [ ] Bellingcat (bellingcat.com/resources): **Using the Sun and the Shadows for Geolocation** (2020), **Unsure When a
-      Video or Photo was Taken? How to Tell by Measuring the Length of Shadows** (2021) and **Chronolocation** (2023)
-- [ ] **SunCalc** (suncalc.org): sun direction and height for any place, date and time. If you use a sun-planning app
-      for shoots, it works the same way
-- [ ] Bellingcat's **Shadow Finder** tool (2024)
-- [ ] Time zones in metadata: Belgium is on UTC+1 in winter and UTC+2 in summer. Check whether your camera records the
-      offset (`exiftool -OffsetTimeOriginal photo.jpg`)
-
-### Worked example: your own shadow
-
-Photograph a lamppost and its shadow and note the exact time. Measure the street's bearing: draw a line along it in a
-scratch layer (EPSG:31370) and use `degrees(azimuth(start_point($geometry), end_point($geometry)))` in the Field Calculator.
-Estimate the shadow's direction against the street, and find the time in SunCalc when the sun is opposite it.
-
-<details>
-<summary>Check your answer</summary>
-
-- Within an hour of the real time is a good first result. Shadows move about 15° an hour around midday, slower near
-  sunrise and sunset.
-- If you're out by exactly an hour, check daylight saving time.
-
-</details>
-
-### Your turn: two methods for one photo
-
-**Goal:** for one outdoor photo (yours or a public one), a time window from shadows, checked against a second method.
-
-<details>
-<summary>Hints</summary>
-
-- Second methods: the weather that day (the Royal Meteorological Institute's open data at opendata.meteo.be, or
-  meteostat.net); dated details in the scene (posters, works, shop signs); dated aerial or street-level imagery.
-- **Practice puzzle:** measure the bearing of the Rue de la Loi / Wetstraat. With SunCalc, find the dates when the sun
-  rises or sets in line with it.
-
-</details>
-
-<details>
-<summary>Puzzle answer</summary>
-
-The street runs at about **109°** from west to east (289° the other way). The sun rises in line with it around
-**19 February** and **23 October**, and sets in line with it around **20 April** and **21 August**. Within a few days
-is a good answer. Buildings hide the real horizon, so you see the sun in the gap only once it's a few degrees up:
-about a week later in spring, and about a week earlier in late summer and autumn.
-
-</details>
-
-### Common mistake
-
-> [!WARNING]
-> Trusting the EXIF time. Camera clocks are often wrong, many cameras ignore daylight saving, and metadata is easy to edit.
-
-### Before you stop (20 min)
-
-- **Recipe book:** street bearing with `azimuth()`; SunCalc workflow; weather lookup.
-- **Explain it back:** how is chronolocation like planning a golden-hour shoot?
-- **Recall questions:** How fast do shadows turn around midday? What's Belgium's UTC offset in summer? Name two independent ways to check a time.
-
----
-
-## Day 19: field work, metadata and ethics
-
-> [!IMPORTANT]
-> **Big idea:** knowing where something is gives you power over it. Collect locations carefully, strip them when
-> they're not needed, and don't publish an exact point that could harm someone.
-
-**Why it matters:** photographers handle other people's locations all the time, often without noticing.
-
-### Learn (80 min)
-
-- [ ] QField documentation, "Getting started" (docs.qfield.org)
-- [ ] [verification-checklist.md](../reference/verification-checklist.md), the ethics section
-- [ ] Journalism ethics codes: the IFJ's **Global Charter of Ethics for Journalists**, and the Belgian press councils'
-      codes (the CDJ in French, the Raad voor de Journalistiek in Dutch)
-
-### Your turn: three tasks
-
-Short on time? Do goals 2 and 3 today (Week 4 needs both) and goal 1 on the buffer day.
-
-**Goal 1:** 10 field points with photos, collected on your phone and back in QGIS.
-
-<details>
-<summary>Hints</summary>
-
-Make a GeoPackage point layer with fields `category`, `note` and `photo` (Attachment widget). Install the
-**QFieldSync** plugin, package the project for QField, collect points on a walk, then sync back. Getting the project
-onto your phone is the fiddliest step. The simplest way is QFieldCloud's free Community plan (sign up at
-app.qfield.cloud, then upload the project from the QFieldSync plugin); the other is copying the packaged folder over by
-cable (see *Storage* in the QField docs).
-
-</details>
-
-**Goal 2:** five photos with their location removed, and proof that it's gone.
-
-<details>
-<summary>Hints</summary>
-
-Work on copies. `exiftool photo.jpg` shows everything; `exiftool -gps:all= photo.jpg` removes location (ExifTool keeps
-the original as `photo.jpg_original`). Run `exiftool photo.jpg` again to check. Also look for anything else that
-identifies you, like a camera serial number or owner name.
-
-</details>
-
-**Goal 3:** your field points shown two ways, exact and aggregated into 200 m hexagons, and a one-page
-**location ethics policy** in `portfolio/location-ethics.md`.
-
-<details>
-<summary>Hints</summary>
-
-*Vector creation → Create grid* (hexagon, 200 m, EPSG:31370), then Count points in polygon (Day 10). Your policy
-should say when you publish exact points, when you aggregate, and when you leave a place off the map entirely
-(shelters, sources' homes, people who haven't consented).
-
-</details>
-
-### Common mistake
-
-> [!WARNING]
-> Uploading originals to a public web map. Photos taken at home carry your home's coordinates.
-
-### Before you stop (20 min)
-
-- **Recipe book:** QFieldSync; ExifTool strip and check; hexagon aggregation.
-- **Explain it back:** when would you aggregate points rather than show them?
-- **Recall questions:** What does `exiftool -gps:all=` remove, and what does it leave? What does QFieldSync do? Name one place you'd never put on a map.
-
----
-
-## Day 20: build day, portfolio piece 3
-
-**Brief, option A:** a before/after of your Day 16 place: two matched images, dates and sources, a caption saying what
-changed and how you know, and one of your own photos of the place today.
-
-**Brief, option B:** a verification case file for one image, using the template in
-[verification-checklist.md](../reference/verification-checklist.md): provenance, location, time, evidence side by side, confidence.
-
-- [ ] Piece in `portfolio/03-change-or-verification/`, with a short write-up
-- [ ] Credits for every image, checked against each source's terms
-- [ ] [Rubric](../reference/rubrics.md#piece-3-before-and-after-or-verification) scored
-- [ ] Week 3 self-quiz, then the weekly review
-
-## Day 21: buffer
-
-Rest, or catch up. Optional: read [big idea 4](../concepts/4-make-it-repeatable.md).
+Show piece 2, the data map and its methods note, to your reviewer and go through its rubric together, using the agenda
+in [rubrics.md](../reference/rubrics.md#weekly-review-30-minutes). Do the self-quiz first, in your journal.
 
 ---
 
 ## Week 3 self-quiz
 
-1. How big is one Sentinel-2 pixel on the ground, and how often is the same place photographed?
-2. Why does vegetation look red in false colour?
-3. What's the NDVI formula, and roughly what values do forest, roofs and water have?
-4. Why must a before/after use the same scale?
-5. What's the difference between geolocation and chronolocation?
-6. Name two independent ways to check when a photo was taken.
-7. What's Belgium's UTC offset in winter and in summer?
-8. When should you aggregate or leave out a location?
+1. Quantile, equal interval, natural breaks: which is like histogram equalization, and what's its risk?
+2. When is a diverging palette right?
+3. Why dissolve buffers before summing population?
+4. Name three things that belong in a methods note.
+5. How big is one Sentinel-2 pixel on the ground, and how often is the same place photographed?
+6. Why does vegetation look red in false colour?
+7. What's the NDVI formula, and roughly what values do forest, roofs and water have?
+8. How many control points does a second-order polynomial need, and what does one large error tell you?
 
 <details>
 <summary>Show answers</summary>
 
-1. 10 × 10 m (for the visible and near-infrared bands), with a new image every few days.
-2. Healthy leaves reflect near-infrared strongly, and false colour displays near-infrared in the red channel.
-3. (NIR − red) / (NIR + red). Dense forest above about 0.6, roofs and streets near 0, water below 0.
-4. Readers compare sizes and distances between the two images; a scale change looks like a real change.
-5. Geolocation works out where; chronolocation works out when.
-6. Any two of: shadows with SunCalc; weather records; dated details in the scene; dated aerial or street-level imagery.
-7. UTC+1 in winter, UTC+2 in summer.
-8. When an exact point could put someone at risk or isn't needed for the story: shelters, sources' and victims' homes,
-   protesters, people who haven't consented.
+1. Quantile. It can make tiny differences look dramatic.
+2. When the data has a meaningful middle, like zero change or the regional average, and you care about above vs below.
+3. Overlapping buffers would count the same people more than once.
+4. Any three of: data sources with download dates; processing steps; decisions and thresholds; classification method;
+   limits and known gaps; tools and versions.
+5. 10 × 10 m (for the visible and near-infrared bands), with a new image every few days.
+6. Healthy leaves reflect near-infrared strongly, and false colour displays near-infrared in the red channel.
+7. (NIR − red) / (NIR + red). Dense forest above about 0.6, roofs and streets near 0, water below 0.
+8. At least 6. One point with a much larger error than the rest is probably misplaced: delete it and place it again.
 
 </details>

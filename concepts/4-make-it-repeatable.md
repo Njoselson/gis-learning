@@ -1,6 +1,6 @@
 # Big idea 4: make it repeatable
 
-**Week 4** · in practice from Day 1 (folders, journal, recipe book)
+**Weeks 5 and 6** · in practice from Day 1 (folders, journal, recipe book)
 
 > [!IMPORTANT]
 > Someone else, or you in six months, should be able to repeat your work and get the same answer. That's what makes
@@ -23,8 +23,8 @@ flowchart LR
 
 - **Raw data stays raw.** Downloads go in `data/raw/` and are never edited, like a raw file.
 - **Every step is recorded.** QGIS writes the Python for every tool you run (*Processing → History*). The Graphical
-  Modeler chains steps into a workflow you can run again. In Week 4 you'll write the same analysis in SQL and Python.
-- **Checks with known answers.** The worked examples tell you what number to expect. In Week 4 you'll get the same
+  Modeler chains steps into a workflow you can run again. In Weeks 5 and 6 you'll write the same analysis in SQL and Python.
+- **Checks with known answers.** The worked examples tell you what number to expect. In Weeks 5 and 6 you'll get the same
   number three ways: clicking in QGIS, SQL in DuckDB, and Python.
 - **Methods notes.** Each portfolio piece says where the data came from, what you did to it, and what it can't tell you.
 - **Version history (optional).** This folder is a git repository. If you use git, commit at the end of each day so

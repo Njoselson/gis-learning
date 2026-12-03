@@ -1,15 +1,100 @@
-# Week 2: counts mislead; rates compare
+# Week 2: from your photos to fair counts
 
-**Big idea:** [counts mislead; rates compare](../concepts/2-counts-vs-rates.md). Read it on Day 8.
+**Big ideas:** finish [every flat map distorts something](../concepts/1-every-map-distorts.md) with your view cones,
+then start [counts mislead; rates compare](../concepts/2-counts-vs-rates.md). Read it on Day 8.
 
-**By Sunday you can:** join tables to shapes, turn data into points, count points in areas, turn counts into fair
-rates, choose classes and colours that don't mislead, and write a methods note someone else could follow.
+**By Friday you can:** draw what each photo's lens could see, finish a printed photo-walk map, join tables to shapes,
+turn data into points, and turn counts into fair rates.
 
-**Portfolio piece:** a data map of Brussels about something you can photograph (murals, cafés, bakeries, drinking
-fountains, benches, whatever you choose on Day 9), with a methods note.
+**Portfolio piece:** the photo-walk map with a view cone for each shot (Day 7).
 
-**How much help this week:** the worked examples are still step by step. The "your turn" steps leave gaps: when a step
-says *which tool?*, find it in your recipe book or the Processing Toolbox search box before looking anywhere else.
+**How much help this week:** Days 6 and 7 still spell out each step. From Day 8 the "your turn" steps leave gaps: when
+a step says *which tool?*, find it in your recipe book or the Processing Toolbox search box before looking anywhere else.
+
+---
+
+## Day 6: view cones
+
+> [!IMPORTANT]
+> **Big idea:** a view cone is the lens's field of view drawn on the map: a wedge from where you stood, pointing where
+> you faced, as wide as the lens could see.
+
+**Why it matters:** the wedge shows readers what the photographer saw, and it's a quick test of a claim: could a photo
+of that building have been taken from there?
+
+### Learn (80 min)
+
+- [ ] QGIS User Manual: **Create wedge buffers** (Processing Toolbox help panel)
+- [ ] QGIS User Manual: the **data-defined override** button (search "data defined override"). It lets a tool take a
+      value from a field, feature by feature, instead of one number for every feature
+- [ ] Re-read the units section of [big idea 1](../concepts/1-every-map-distorts.md): wedges, like buffers, are measured
+      in the layer's units
+
+### Worked example: one wedge you can check
+
+1. *Layer → Create Layer → New Temporary Scratch Layer*: geometry type Point, CRS EPSG:31370. Toggle editing, click
+   *Add Point Feature*, click once anywhere in Brussels, and save the edit.
+2. *Vector geometry → Create wedge buffers* on that point: azimuth `90` (east), wedge width `39.6` (a 50 mm lens),
+   outer radius `40`.
+3. Open the wedge's attribute table and add a decimal field `area` = `area($geometry)`.
+4. Run the tool again with a width of `73.7` (a 24 mm lens) and compare.
+
+<details>
+<summary>Check your answer</summary>
+
+- The 50 mm wedge covers about **553 m²** and the 24 mm one about **1,029 m²**: slices of a 40 m circle, 39.6° and
+  73.7° wide. (Yours may be a touch lower: QGIS draws the curve with short straight segments.)
+- The wedge is centred on east: the width is the *whole* angle, split either side of the azimuth.
+- If the wedge covers half of Europe, the point layer is in EPSG:4326, where 40 means 40 degrees.
+
+</details>
+
+### Your turn: your photo walk's view cones
+
+Open your Week 1 project (`work/week-1/week1.qgz`): the photo layer and its join are there.
+
+1. Reproject the photos to EPSG:31370 (wedge sizes are in metres). The reprojected copy keeps the joined fields.
+2. Add a decimal field `fov` = `2 * degrees(atan(36 / (2 * "photos_exif_FocalLengthIn35mmFormat")))`.
+3. *Vector geometry → **Create wedge buffers***: azimuth from the `direction` field, width from `fov`, outer radius 40 m.
+   Use the data-defined override button next to each setting to pick the field.
+4. Style the wedges semi-transparent. To see each photo, open the attribute table of the layer the import tool made
+   (Day 5) and switch to form view (button at the bottom right): the tool sets the `photo` field up to show the
+   picture. On other layers, set it yourself: the `photo` field's widget to *Attachment*, with the integrated viewer
+   set to *Image* (*Layer Properties → Attributes Form*).
+
+<details>
+<summary>Check your answer</summary>
+
+- Each wedge points the way you faced: check one against what's in the photo.
+- Wide shots make wide wedges and telephoto shots narrow ones, roughly matching Day 5's table.
+- No direction recorded? The `direction` field is empty and there's no wedge. Phones usually record direction; many
+  cameras don't. Note which of your devices do.
+
+</details>
+
+### Common mistake
+
+> [!WARNING]
+> Trusting every compass reading. Phone compasses drift near metal, cars and steel-framed buildings. Check a few
+> wedges against their photos, and say in your notes how many you corrected or left out.
+
+### Before you stop (20 min)
+
+- **Recipe book:** wedge buffers with data-defined values; form view for photos.
+- **Explain it back:** how does a focal length become an angle on a map?
+- **Recall questions:** Why reproject before making wedges? Is the wedge width the whole angle or half of it? Which field holds the compass direction?
+
+---
+
+## Day 7: build day, portfolio piece 1
+
+**Brief:** a printed photo-walk map of your neighbourhood showing where each photo was taken and what it could see.
+
+- [ ] A3 layout: base map (Day 3), photo points and view cones (Day 6), 4–6 photos placed around the map with lines to their points (picture items in the layout)
+- [ ] Title, legend for the cones, scale bar, north arrow, credits ("Data © OpenStreetMap contributors", your name, date)
+- [ ] PDF and 300 dpi PNG in `portfolio/01-photo-walk/`
+- [ ] A 150-word write-up (template in [portfolio/README.md](../portfolio/README.md))
+- [ ] Score it with the [rubric](../reference/rubrics.md#piece-1-photo-walk-map) and fix the weakest criterion
 
 ---
 
@@ -92,7 +177,7 @@ add the `Density` field (people per square mile).
 > **Big idea:** points come from three places: coordinates in a table, addresses (geocoding), or a database like
 > OpenStreetMap. Each has gaps, and the gaps are rarely random.
 
-**Why it matters:** you're choosing the subject of your portfolio piece. Pick something you can photograph and count.
+**Why it matters:** you're choosing the subject of your next portfolio piece. Pick something you can photograph and count.
 
 ### Learn (80 min)
 
@@ -222,179 +307,38 @@ changes every day, and Bengaluru has opened stations since. This is why a method
 
 ---
 
-## Day 11: classes and colour
+## Friday: weekly review (30 min)
 
-> [!IMPORTANT]
-> **Big idea:** class breaks and colours are editorial choices. Look at the histogram, try more than one method, and
-> pick the one that's fairest to the data.
-
-**Why it matters:** the same numbers can look like a crisis or like nothing, depending on two dropdown menus.
-
-### Learn (80 min)
-
-- [ ] Course: **Concept: Data Normalization** and **2.2 Creating a Choropleth Map**
-- [ ] ColorBrewer (colorbrewer2.org): sequential vs diverging, and the colour-blind-safe filter
-- [ ] Datawrapper's guides (datawrapper.de/docs): the articles on choropleth maps
-
-### Worked example: New York density
-
-Follow 2.2: Graduated symbology on `Density`, YlOrBr colours, 6 classes, Quantile. Open the **Histogram** tab.
-Then **make the mistake on purpose**: switch to a rainbow ramp, then to Equal Interval. Screenshot all three.
-
-<details>
-<summary>Check your answer</summary>
-
-- The histogram is skewed: most neighbourhoods sit between about 15,000 and 70,000 people per square mile, with a long tail.
-- Equal Interval puts most neighbourhoods into the bottom classes and hides the variation; quantile spreads them out.
-- Extracting `"Density" > 100000` (the course's challenge) gives **10** neighbourhoods.
-- With the rainbow ramp, ask someone which colour is "highest". People usually can't say without the legend.
-
-</details>
-
-### Your turn: your Brussels rate map, three ways
-
-1. Map your rate three ways: quantile, equal interval and natural breaks, 5 classes, the same sequential palette.
-   Put all three side by side in one layout at the same scale.
-2. Write a paragraph: which would you publish, and what does each of the others exaggerate or hide?
-3. Show the guarded sectors (fewer than 100 residents) in grey, with a legend entry that says so.
-4. **Interactive version in Datawrapper:** export the sectors to GeoJSON in EPSG:4326, shrink the file at
-   mapshaper.org (*Simplify* to about 10%), upload it to a new Datawrapper choropleth as a custom basemap, then upload
-   a CSV of sector code, rate, count and population, and match on the code. Tooltips should show the rate *and* the count.
-
-<details>
-<summary>Check your answer</summary>
-
-- In the three-map comparison, quantile will make the most of small differences. If your data is very skewed (many
-  sectors with zero), natural breaks or manual round-number breaks are usually fairer.
-- If the Datawrapper map shows nothing, the GeoJSON probably isn't in EPSG:4326, or the codes don't match exactly
-  (Datawrapper lists the unmatched ones).
-
-</details>
-
-### Common mistake
-
-> [!WARNING]
-> Using a diverging palette (red to blue) for data with no meaningful middle. Diverging is for above and below
-> something, like the regional average.
-
-### Before you stop (20 min)
-
-- **Recipe book:** classification modes; the Histogram tab; Mapshaper simplify; Datawrapper custom basemap.
-- **Explain it back:** using levels and histogram equalization, explain quantile vs equal interval.
-- **Recall questions:** When does a quantile map mislead? Why sequential colours for a rate? Why put the count in the tooltip?
-
----
-
-## Day 12: distance and population
-
-> [!IMPORTANT]
-> **Big idea:** "how many people live near X?" combines everything so far: a buffer in metres (Week 1), a population
-> layer, and a sum.
-
-**Why it matters:** questions about access (to transport, green space, services) are central to public-sector work
-and a lot of journalism.
-
-### Learn (80 min)
-
-- [ ] Course: **5.2 Reproject and Buffer**, **Concept: Gridded Population Datasets**, **5.3 Calculate Zonal Statistics**
-- [ ] WorldPop (worldpop.org): what a constrained 100 m population grid is
-
-### Worked example: Bengaluru's metro catchment
-
-Follow 5.2 and 5.3: reproject the stations to **EPSG:32643** (UTM zone 43N, metres), buffer 1 km with *Dissolve*,
-then Zonal Statistics (Sum) on the population grid. To match the answer exactly, use the course's station file,
-`solutions/railway_station_Bangalore.gpkg`, rather than a fresh download.
-
-<details>
-<summary>Check your answer</summary>
-
-- About **3.51 million** people live within 1 km of the course's 74 stations, out of about **11.78 million** in the
-  city: roughly **30%**.
-- With a fresh OpenStreetMap download you'll probably get more, because Bengaluru has opened stations since the course was written.
-
-</details>
-
-### Your turn: who lives near the Brussels metro?
-
-1. Download metro stations with QuickOSM (`station` = `subway`, region layer extent) and clip them to the region.
-   Compare the count with STIB's network map: are pre-metro (underground tram) stations included or not? Decide, and
-   write the decision down. (In OpenStreetMap, pre-metro stops are the ones with `tram` = `yes`.)
-2. Reproject to EPSG:31370 and buffer 500 m, dissolved. *Which setting stops the buffers overlapping?*
-3. Download WorldPop's population grid for Belgium from hub.worldpop.org: *Population Counts → Individual countries
-   2015–2030 (100 m resolution) R2025A*, Belgium, **2026**. The file is `bel_pop_2026_CN_100m_R2025A_v1.tif`, in
-   EPSG:4326. (R2025A is WorldPop's newest release, marked as an early version: say so in your methods note.)
-4. As the course does in 5.2, reproject your buffer and your region polygon to the grid's CRS (EPSG:4326). Then
-   Zonal Statistics (Sum) on each. What share of residents live within 500 m of a metro station?
-
-<details>
-<summary>Check your answer</summary>
-
-- About **70** stations, including about a dozen pre-metro stops (Anneessens, Lemonnier, Albert, Horta and others).
-  OpenStreetMap changes, so a few either way is fine.
-- WorldPop's total for the region is about **1.24 million**: close to Statbel's 1,255,834 but not equal, because
-  WorldPop is a model estimate, not a count. If yours is far off, check that you chose Sum, not Mean, and that both
-  layers are in the same CRS.
-- With the pre-metro stops, about **34%** of residents live within 500 m of a station; without them, about **29%**.
-  Your station decision moves the answer by 5 points: exactly the kind of choice that goes in a methods note.
-
-</details>
-
-### Common mistake
-
-> [!WARNING]
-> Buffering stations without *Dissolve*, then summing population for each buffer. Overlapping buffers count the
-> same people twice or more: done that way, the buffers "contain" about 58% of Brussels' residents instead of 34%.
-
-### Before you stop (20 min)
-
-- **Recipe book:** buffer with Dissolve; Zonal Statistics; WorldPop download.
-- **Explain it back:** why does dissolving the buffers change the answer?
-- **Recall questions:** What's a constrained population grid? Why 500 m and not 500? What decision did you make about pre-metro stations?
-
----
-
-## Day 13: build day, portfolio piece 2
-
-**Brief:** a Brussels data map about your Day 9 subject, fair enough that a city planner or an editor would trust it.
-
-- [ ] Print layout: your rate map, grey guarded sectors explained in the legend, a title that states the finding, credits and date
-- [ ] Optional second panel: the metro catchment, or your ground-truth photos of a few of the points
-- [ ] The Datawrapper interactive version, linked from the write-up
-- [ ] **Methods note** (template in [map-checklist.md](../reference/map-checklist.md)): sources and download dates, steps, decisions (the 100-resident guard, the classes, the stations), limits (OpenStreetMap completeness from your ground truth, small areas)
-- [ ] Map checklist run; [rubric](../reference/rubrics.md#piece-2-data-map) scored
-- [ ] Everything in `portfolio/02-data-map/`
-- [ ] Week 2 self-quiz, then the weekly review
-
-## Day 14: buffer
-
-Rest, or catch up. Optional: read [big idea 3](../concepts/3-where-and-when.md).
+Show piece 1, the photo-walk map, to your reviewer and go through its rubric together, using the agenda in
+[rubrics.md](../reference/rubrics.md#weekly-review-30-minutes). Do the self-quiz first, in your journal.
 
 ---
 
 ## Week 2 self-quiz
 
-1. Why must a join's codes match exactly, and what's the classic way they fail?
-2. Your rate field shows 0 everywhere. What's the likely cause?
-3. Why guard sectors with fewer than 100 residents?
-4. In the Bengaluru example, why did the rate tell a different story from the raw count?
-5. Quantile, equal interval, natural breaks: which is like histogram equalization, and what's its risk?
-6. When is a diverging palette right?
-7. Why dissolve buffers before summing population?
-8. Name three things that belong in a methods note.
+1. Which metadata fields do you need to draw a view cone?
+2. Why reproject before making wedges?
+3. Why must a join's codes match exactly, and what's the classic way they fail?
+4. What does QGIS call a field that comes in through a join?
+5. Your joined Brussels population is 2,785 short of Statbel's total. Why?
+6. Your rate field shows 0 everywhere. What's the likely cause?
+7. Why guard sectors with fewer than 100 residents?
+8. In the Bengaluru example, why did the rate tell a different story from the raw count?
 
 <details>
 <summary>Show answers</summary>
 
-1. The software compares them character by character. Classic failures: a code read as a number in one file and text
+1. Position (GPS latitude and longitude), compass direction (`GPSImgDirection`) and focal length (ideally `FocalLengthIn35mmFormat`).
+2. The outer radius is in the layer's units. In EPSG:4326, 40 means 40 degrees, so each wedge spans a continent.
+3. The software compares them character by character. Classic failures: a code read as a number in one file and text
    in the other, leading zeros lost, extra spaces, or codes from different years.
-2. The new field was created as a whole-number (integer) type, so values below 1 are stored as 0. Create it as a decimal.
-3. With few residents, one or two points create huge rates that are just noise.
-4. Most pubs (130 of 205) are outside the buffer, but far more people live outside it too. Per resident, pubs are more
+4. The joined table's name, an underscore, then the field's name, like `photos_exif_FocalLengthIn35mmFormat`, unless
+   you set a different prefix in the join.
+5. Statbel lists residents it couldn't place in a sector under codes ending in `ZZZZ`. Those rows have no shape, so
+   they can't join.
+6. The new field was created as a whole-number (integer) type, so values below 1 are stored as 0. Create it as a decimal.
+7. With few residents, one or two points create huge rates that are just noise.
+8. Most pubs (130 of 205) are outside the buffer, but far more people live outside it too. Per resident, pubs are more
    common near the metro (about 2.1 vs 1.6 per 100,000).
-5. Quantile. It can make tiny differences look dramatic.
-6. When the data has a meaningful middle, like zero change or the regional average, and you care about above vs below.
-7. Overlapping buffers would count the same people more than once.
-8. Any three of: data sources with download dates; processing steps; decisions and thresholds; classification method;
-   limits and known gaps; tools and versions.
 
 </details>

@@ -1,15 +1,16 @@
 # Portfolio
 
-One folder per piece. On Day 28 these go on your portfolio page ([exercises/portfolio-page/](../exercises/portfolio-page/)).
+One folder per piece. On Day 30 these go on your portfolio page ([exercises/portfolio-page/](../exercises/portfolio-page/)).
 
-| # | Piece | Week | Folder | Rubric score |
+| # | Piece | Built on | Folder | Rubric score |
 | --- | --- | --- | --- | --- |
-| 1 | Photo-walk map with view cones | 1 | `01-photo-walk/` | |
-| 2 | Brussels data map with methods note | 2 | `02-data-map/` | |
-| 3 | Before/after or verification case file | 3 | `03-change-or-verification/` | |
-| 4 | Photo story map | 4 | `04-story-map/` | |
+| 1 | Photo-walk map with view cones | Day 7 | `01-photo-walk/` | |
+| 2 | Brussels data map with methods note | Day 13 | `02-data-map/` | |
+| 3 | Before/after of a Brussels place | Day 17 | `03-before-after/` | |
+| 4 | Verification case file | Day 23 | `04-verification/` | |
+| 5 | Photo story map | Day 29 | `05-story-map/` | |
 
-Also here: `location-ethics.md` (Week 3, Day 19).
+Also here: `location-ethics.md` (Day 22).
 
 ## Each piece's folder
 
